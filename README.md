@@ -1,152 +1,253 @@
 # Kurt
 
-Kurt is a coding assistant that runs on local models (through [Ollama](https://ollama.com)) or hosted models (Claude, OpenAI, Grok, Gemini, OpenRouter and any OpenAI-compatible endpoint). It has two front ends over the same state:
+**Your local coding companion.**
 
-| Command | What it does |
-| --- | --- |
-| `kurt` | Opens the **browser interface** on `http://127.0.0.1:1277` |
-| `kurt --cli` | Runs the same assistant **in your terminal** |
+Kurt is an AI-powered coding companion that brings local and hosted AI models into a unified coding environment. Work through a browser-based interface or directly in your terminal, manage projects, execute tasks, edit files, and delegate complex work — all through one assistant.
 
-Workspace commands and file changes require your approval. MCP tools run only when you explicitly choose a connected tool with a slash command; their effects depend on the server you connected.
+Kurt supports local models through Ollama and hosted models through providers such as Anthropic, OpenAI, Grok, Gemini, OpenRouter, and OpenAI-compatible APIs.
 
-## Setup
+## Features
 
-1. Download / Clone this repo and unzip it. 
-2. Install kurt by:
-   ```sh
-   bash install.sh   # macOS
-   install.bat       # Windows
-   ```
-3. For local models, install Ollama. Kurt starts it for you and offers to download the default model on first use. Hosted models only need an API key (`/keys` in the terminal, or Settings in the browser).
+- **Dual interfaces** — Switch between a browser-based workspace and a terminal interface.
+- **Multiple model providers** — Use local models or connect hosted AI providers.
+- **Normal and Agent modes** — Handle everyday coding tasks or multi-step workflows.
+- **Approval-based execution** — Review commands and file changes before they are executed or saved.
+- **Isolated workspaces** — Each conversation has its own workspace and Python environment.
+- **Sandboxed execution** — Commands are restricted through Kurt's execution environment.
+- **Multi-agent workflows** — Agent mode can delegate certain tasks to read-only subagents.
+- **Project-aware coding** — Link a project directory and let Kurt work with its files.
+- **Skills** — Extend Kurt with reusable instructions and workflows.
+- **MCP integrations** — Connect external tools through Model Context Protocol servers.
+- **Conversation continuity** — Continue conversations across the browser and terminal.
+- **Model configuration** — Manage models, provider keys, routing, context and hardware settings.
 
-## Using the browser interface
+## Interfaces
 
-```sh
-kurt                  # opens http://127.0.0.1:1277
-kurt --port 8080      # use another port
+| Command | Description |
+|---|---|
+| `kurt` | Launch the browser interface |
+| `kurt --cli` | Launch the terminal interface |
+| `kurt --port 8080` | Launch the browser interface on a custom port |
+| `kurt --localhost` | Alias for the browser interface |
+
+The browser interface and terminal interface share the same conversations, configuration and core data.
+
+## Installation
+
+### macOS
+
+1. Download or clone this repository.
+2. Open Terminal and navigate to the project folder.
+3. Run:
+
+```bash
+bash install.sh
 ```
 
-Press `Ctrl+C` in the terminal to stop it. If the port is taken, Kurt falls back to `KURT_WEB_FALLBACK_PORT` (default `10220`). `kurt --localhost` still works as an alias.
+### Windows
 
-## MCP servers and skills (browser interface)
+1. Download or clone this repository.
+2. Open the project folder.
+3. Run:
 
-Open **Settings → MCP servers** to connect tools. Kurt supports:
+```bat
+install.bat
+```
 
-- **Local stdio MCP**: Kurt launches a trusted local MCP executable such as `comfy-mcp`.
-- **Remote Streamable HTTP MCP**: connect to an HTTPS endpoint and supply custom headers, for example an API key. OAuth sign-in is not implemented yet.
+### Local models
 
-After connecting, Kurt discovers the server's tools. Type `/` in the chat composer to search the combined list of MCP tools and skills. Choose a tool, add its input, and press Enter. A tool that needs multiple inputs accepts a JSON object after its slash command. Returned image and video files are displayed in the conversation when the MCP server returns local file paths or embedded images.
+Kurt uses Ollama for local inference.
 
-### Recommended image and video setup: Comfy MCP
+Install Ollama before using local models. Kurt can start Ollama and guide you through downloading its default model during initial setup.
 
-[Comfy MCP](https://docs.comfy.org/agent-tools/mcp) is Comfy's first-party MCP connection for [ComfyUI](https://www.comfy.org/). It can drive image, video, audio and 3D workflows. The local server is open source and runs workflows on your own ComfyUI installation and hardware; model downloads and hardware requirements still apply.
+### Hosted models
 
-For a local setup:
+Configure your API keys through Kurt's settings or the terminal interface. Supported providers include Claude, OpenAI, Grok, Gemini, OpenRouter and compatible endpoints.
 
-1. Install ComfyUI and its CLI requirements from the [official Comfy MCP setup guide](https://docs.comfy.org/agent-tools/mcp#local-comfy-mcp-connection). The local MCP server requires Python 3.10+, `comfy-cli`, a ComfyUI workspace, and a running ComfyUI instance for generation.
-2. Install the MCP package with `pip install comfy-mcp`.
-3. Start ComfyUI with `comfy launch`.
-4. In Kurt, open Settings → MCP servers and enter:
+## Browser interface
 
-   | Field | Value |
-   | --- | --- |
-   | Display name | `ComfyUI` |
-   | Connection type | `Local stdio` |
-   | Executable command | `comfy-mcp` |
-   | Arguments | `[]` |
-   | Environment variables | `{"COMFY_BIN":"/absolute/path/to/comfy"}` only if `comfy` is not already on Kurt's PATH |
+Start Kurt:
 
-   The environment-variable field may be left blank when `comfy` is already available on PATH.
+```bash
+kurt
+```
 
-For a hosted option, choose **Remote Streamable HTTP**, use `https://cloud.comfy.org/mcp`, and add the API key as an HTTP header: `{"X-API-Key":"your-key"}`. Comfy Cloud currently gives new accounts five free generation runs; further generation requires an active subscription. Kurt supports API-key headers for this connection, but not the Comfy Cloud OAuth flow.
+The browser interface opens at:
 
-### Skills
+```text
+http://127.0.0.1:1277
+```
 
-Create, edit, and remove your own skills under **Settings → Skills**. Custom skills are saved as `SKILL.md` files in `~/.kurt/web_skills/<skill-id>/SKILL.md`, and are applied to one request when selected from the `/` menu.
+To use a different port:
 
-MCP servers are powerful local/remote programs. Only connect servers you trust. Local MCP commands run with the permissions of your operating-system account. API keys and custom headers are stored locally in `~/.kurt/web_settings.json` with owner-only file permissions.
+```bash
+kurt --port 8080
+```
 
-## Using the terminal interface
+To stop Kurt, press `Ctrl+C` in the terminal.
 
-```sh
+## Terminal interface
+
+Navigate to your project directory and launch Kurt:
+
+```bash
 cd my-project
-kurt --cli                    # new conversation
-kurt --cli --resume           # continue the latest conversation
-kurt --cli --resume 3         # continue conversation 3 from /chats (or an id prefix)
-kurt --cli --mode agent       # start in Agent mode
+kurt --cli
 ```
 
-On a new conversation Kurt offers to **link** the current folder. Linking lets Kurt read and edit that folder; every change still needs your approval. Say no and Kurt works only in the conversation's private workspace.
+You can also resume previous conversations:
 
-### Modes
+```bash
+kurt --cli --resume
+kurt --cli --resume 3
+```
 
-- **Normal** is for everyday questions and straightforward file work.
-- **Agent** is for multi-step jobs. Kurt may delegate analysis to up to three read-only subagents, and uses higher reasoning effort.
+Start directly in Agent mode:
 
-Both modes read and list files your OS account can read. Both pause for approval before every command and every file change. Switch with `/mode normal` or `/mode agent`.
+```bash
+kurt --cli --mode agent
+```
 
-### Approvals
+## Modes
 
-When Kurt wants to run a command or save a file you see the exact command or a diff, then `Approve? [y/n]`. The default is `n`. A declined action is reported back to the model, which will not assume it happened.
+### Normal
 
-### Commands
+Designed for everyday assistance, straightforward coding tasks, questions, file work and general development workflows.
 
-| Command | Purpose |
-| --- | --- |
-| `/new`, `/chats`, `/resume [n\|id]`, `/rename`, `/delete` | Manage conversations (shared with the browser) |
-| `/mode [normal\|agent]` | Switch mode |
-| `/link [path]`, `/unlink` | Let Kurt edit a folder, or go back to the private workspace |
-| `/workspace` | Show the working folder, private workspace, environment and sandbox |
-| `/env [pip\|reset]` | Show, prepare with pip, or delete the conversation's Python environment |
-| `/files`, `/add <path>`, `@path` | Show files, copy a file into the workspace, or attach a file to one message |
-| `/undo` | Restore the last file Kurt saved in this session |
-| `/models`, `/route`, `/keys` | Models, routes (API key, failover group, local model), provider keys |
-| `/system-prompt [file <path>\|reset]` | Show, replace or reset Kurt's system prompt |
-| `/speed`, `/think`, `/fast`, `/context` | Local-model speed and context tools |
-| `/help`, `/exit` | Help and quit. `Esc` stops a response |
+### Agent
 
-Put standing instructions for a project in a `KURT.md` file in its root folder; the terminal interface includes it automatically.
+Designed for more complex, multi-step tasks. Agent mode can use higher reasoning effort and delegate certain analytical tasks to read-only subagents.
 
-## How everything fits together
+Both modes can work with files and commands within the permitted workspace boundaries. File changes and command execution require approval.
 
-Both interfaces use the same files under `~/.kurt`, so a conversation started in the terminal can be continued in the browser and the other way round.
+## Workspace linking
 
-| What | Where | Shared by |
-| --- | --- | --- |
-| Models, API keys, hardware tuning | `~/.kurt/config.json`, `hardware.json` | CLI and browser |
-| System prompt, API groups, MCP server configuration and defaults | `~/.kurt/web_settings.json` | CLI and browser |
-| Conversations | `~/.kurt/chats.json` | CLI and browser |
-| Custom browser skills | `~/.kurt/web_skills/` | browser |
-| Private workspace (uploads, scratch, temp, home) | `~/.kurt/web_workspaces/<chat id>/` | one conversation |
-| Python virtual environment | `~/.kurt/web_envs/<chat id>/` | one conversation |
-| Linked project folder (optional) | your folder | one conversation |
+When starting a conversation, Kurt can offer to link the current directory.
 
-### Virtual environments
+A linked folder allows Kurt to work with your project files. If you choose not to link a folder, Kurt can instead work within its private conversation workspace.
 
-There are exactly two kinds, and they never mix:
+Link or unlink a project through the terminal:
 
-1. **Kurt's own environment** is whichever Python runs `kurt.py` (it needs `rich`). It is never used to run your code.
-2. **One private venv per conversation** at `~/.kurt/web_envs/<chat id>`. It is created the first time a command needs it, and `pip` is added only when a command uses it. Commands run inside it and inside the sandbox, so `pip install` in one conversation never affects another conversation or your system Python. Nothing is created inside your project, so no `.venv` clutters a linked folder.
+```text
+/link [path]
+/unlink
+```
 
-Deleting a conversation with `/delete` removes its workspace and venv. `/env reset` removes only the venv; it is rebuilt on demand.
+## Approval system
 
-### Command sandbox
+Kurt does not silently execute approved-workflow commands or save proposed changes without confirmation.
 
-Commands run under the macOS Seatbelt sandbox. They can read what your OS account can read, but can write only to the conversation's private workspace and venv, plus the linked folder if you linked one. Network access is granted only for package and repository commands such as `pip install`, `npm install`, `git clone` and `curl`. `sudo`, `su` and similar are refused. On Linux and Windows there is no unrestricted fallback: commands are refused, while reading, searching and approved file edits still work.
+When Kurt proposes a command or file change, you can review the command or diff before deciding whether to approve it.
+
+- Commands require approval.
+- File changes require approval.
+- Declined actions are reported back to the assistant.
+- Approval defaults to no.
+
+## Commands
+
+| Command | Description |
+|---|---|
+| `/new` | Start a new conversation |
+| `/chats` | View conversations |
+| `/resume [n\|id]` | Resume a conversation |
+| `/rename` | Rename a conversation |
+| `/delete` | Delete a conversation |
+| `/mode [normal\|agent]` | Switch modes |
+| `/link [path]` | Link a project folder |
+| `/unlink` | Unlink the project folder |
+| `/workspace` | View workspace details |
+| `/env [pip\|reset]` | Manage the conversation environment |
+| `/files` | View workspace files |
+| `/add <path>` | Add files to the workspace |
+| `@path` | Attach a file to a message |
+| `/undo` | Restore the last saved file change in the session |
+| `/models` | Manage model selection |
+| `/route` | Manage model routing |
+| `/keys` | Manage provider keys |
+| `/system-prompt` | View or manage the system prompt |
+| `/speed` | Configure local model speed |
+| `/think` | Configure reasoning settings |
+| `/fast` | Configure fast-mode settings |
+| `/context` | Configure context settings |
+| `/help` | Display help |
+| `/exit` | Exit Kurt |
+
+## Skills
+
+Skills extend Kurt with reusable instructions and workflows.
+
+In the browser interface, create, edit and remove custom skills through Settings → Skills. Skills can be selected from the `/` menu when needed.
+
+## MCP integrations
+
+Kurt supports Model Context Protocol integrations.
+
+- **Local stdio servers** — Launch trusted local MCP executables.
+- **Remote Streamable HTTP servers** — Connect to remote MCP endpoints with custom headers.
+
+Connected tools can be selected through the chat interface.
+
+MCP servers may execute code or access external resources depending on their implementation and permissions. Only connect servers you trust.
+
+## Project instructions
+
+Place a `KURT.md` file in the root of your project to provide standing project-specific instructions.
+
+The terminal interface automatically includes these instructions when working in the project.
+
+## How Kurt works
+
+Kurt's browser and terminal interfaces share core data stored locally.
+
+| Data | Location |
+|---|---|
+| Configuration and model settings | `~/.kurt/` |
+| Conversations | `~/.kurt/chats.json` |
+| Browser settings | `~/.kurt/web_settings.json` |
+| Custom browser skills | `~/.kurt/web_skills/` |
+| Private conversation workspaces | `~/.kurt/web_workspaces/` |
+| Conversation Python environments | `~/.kurt/web_envs/` |
+
+Each conversation has its own workspace and Python environment. This helps keep dependencies and temporary files separated between conversations.
+
+On macOS, Kurt uses a sandbox for command execution. On platforms without the supported command sandbox, unrestricted command execution is refused rather than falling back to unrestricted execution.
 
 ## Configuration
 
-| Variable | Meaning |
-| --- | --- |
-| `KURT_MODEL` | Model to use instead of the saved one |
-| `KURT_WEB_PORT`, `KURT_WEB_FALLBACK_PORT` | Browser interface ports (default `1277`, `10220`) |
-| `KURT_CTX`, `KURT_THREADS`, `KURT_BATCH` | Override auto-tuned context size, CPU threads, batch size |
+Kurt supports environment variables for configuration.
+
+| Variable | Description |
+|---|---|
+| `KURT_MODEL` | Override the configured model |
+| `KURT_WEB_PORT` | Browser interface port |
+| `KURT_WEB_FALLBACK_PORT` | Fallback browser interface port |
+| `KURT_CTX` | Override context size |
+| `KURT_THREADS` | Override CPU thread configuration |
+| `KURT_BATCH` | Override batch size |
 | `KURT_THINK` | Force thinking on or off for local models |
-| `KURT_TUNE=off` | Turn hardware auto-tuning off |
-| `OLLAMA_HOST` | Ollama server address |
+| `KURT_TUNE` | Control hardware auto-tuning |
+| `OLLAMA_HOST` | Configure the Ollama server address |
 | `HF_TOKEN` | Hugging Face token for gated models |
 
-## Notes
+## Uninstallation
 
-- Do not use the same conversation in the terminal and the browser at the same moment. Both write `chats.json`, and the last writer wins.
-- Empty conversations (no message sent) are discarded when you leave the terminal interface.
+### macOS
+
+Run:
+
+```bash
+bash uninstall.sh
+```
+
+### Windows
+
+Run:
+
+```bat
+uninstall.bat
+```
+
+## License
+
+Kurt is released under the MIT License. See [LICENSE](LICENSE) for details.
