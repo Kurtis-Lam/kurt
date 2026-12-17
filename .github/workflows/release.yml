@@ -22,9 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: main
-          fetch-depth: 0
 
       - name: Check VERSION.txt and CHANGELOG.md
         run: |
@@ -54,35 +51,6 @@ jobs:
 
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
-      - name: Bump version strings
-        run: |
-          set -euo pipefail
-
-          number='[0-9]+\.[0-9]+\.[0-9]+'
-          bump() {
-            if ! grep -qE "$2" "$1"; then
-              echo "::error::No version string matching $2 in $1"
-              exit 1
-            fi
-            sed -i -E "s#$2#\1$VERSION\2#g" "$1"
-          }
-
-          bump pyproject.toml "^(version = \")$number(\")"
-          bump kurt.py "^(__version__ = \")$number(\")"
-          bump kurt_integrations.py "(\"User-Agent\": \"Kurt/)$number( MCP\")"
-          bump kurt_integrations.py "(\"name\": \"Kurt\", \"version\": \")$number(\")"
-
-          if git diff --quiet; then
-            echo "Version strings already at $VERSION."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Bump version to $VERSION"
-          git pull --rebase origin main
-          git push origin HEAD:main
-
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -95,4 +63,4 @@ jobs:
             exit 0
           fi
 
-          gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md" --target "$(git rev-parse HEAD)"
+          gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
