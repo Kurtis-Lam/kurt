@@ -16,7 +16,7 @@ Kurt supports local models through Ollama and hosted models through providers su
 - **Sandboxed execution** — Commands are restricted through Kurt's execution environment.
 - **Multi-agent workflows** — Agent mode can delegate certain tasks to read-only subagents.
 - **Project-aware coding** — Link a project directory and let Kurt work with its files.
-- **Notebook** — Tell Kurt about a quiz, deadline or preference in the browser and it remembers it across chats.
+- **Notebooks** — Create a named notebook in the browser and chat with Kurt to jot things down, then ask about them any time.
 - **Skills** — Extend Kurt with reusable instructions and workflows.
 - **MCP integrations** — Connect external tools through Model Context Protocol servers.
 - **Conversation continuity** — Continue conversations across the browser and terminal.
@@ -174,11 +174,13 @@ When Kurt proposes a command or file change, you can review the command or diff 
 | `/help` | Display help |
 | `/exit` | Exit Kurt |
 
-## Notebook
+## Notebooks
 
-Say something like "I have a quiz tomorrow" in the browser interface and Kurt saves it with its date. You can ask Kurt to change, complete or delete a note, or do it yourself from **Notebook** in the sidebar.
+Choose **New notebook** in the browser sidebar and give it a name. Kurt creates a chat for it under **Notebooks**. Message that chat to jot things down ("remind me that the flight leaves Saturday at 9"), and ask about them whenever you like ("when does my flight leave?"). You can ask Kurt to change or forget a note, or open the notes list from the book button at the top of the chat to review or delete notes.
 
-Notes are stored in `~/.kurt/notebook.json`. Open and completed notes, along with today's date, are included in the prompt sent to the selected model, including hosted providers. The terminal interface and agent teams do not update the notebook.
+Each notebook belongs to its own chat, and its notes are only used in that chat. They are stored with the chat in `~/.kurt/chats.json`, and deleting the notebook deletes its notes. All notes in a notebook are included in the prompt sent to the selected model, including hosted providers. Notebooks use normal chat rather than Agent mode, and the terminal interface does not update them.
+
+Notes saved by earlier versions in `~/.kurt/notebook.json` are moved into a notebook named "Notebook" on first start, and the old file is kept as `notebook.json.migrated`.
 
 ## Skills
 
@@ -212,7 +214,7 @@ Kurt's browser and terminal interfaces share core data stored locally.
 | Configuration and model settings | `~/.kurt/` |
 | Conversations | `~/.kurt/chats.json` |
 | Browser settings | `~/.kurt/web_settings.json` |
-| Notebook | `~/.kurt/notebook.json` |
+| Notebooks | Stored with their chats in `~/.kurt/chats.json` |
 | Custom browser skills | `~/.kurt/web_skills/` |
 | Private conversation workspaces | `~/.kurt/web_workspaces/` |
 | Conversation Python environments | `~/.kurt/web_envs/` |
