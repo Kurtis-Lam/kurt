@@ -23,4 +23,4 @@ py-modules = ["kurt", "providers", "kurt_web", "kurt_sandbox", "kurt_integration
 packages = ["kurt_internal", "kurt_internal.cli", "kurt_internal.agents", "kurt_internal.web", "kurt_internal.web.assets"]
 
 [tool.setuptools.package-data]
-"kurt_internal.web.assets" = ["web.html", "web.css", "web.js"]
+"kurt_internal.web.assets" = ["web.html", "web.css", "web.js", "web_sidebar_chat_and_notes_button.css"]
