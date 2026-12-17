@@ -46,7 +46,7 @@ class KurtConsole(Console):
             return super().print(*objects, **kwargs)
 
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 DEFAULT_MODEL = "hf.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M"
 CONFIG_DIR = Path.home() / ".kurt"

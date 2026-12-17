@@ -70,7 +70,7 @@ def _http_mcp_session(server: Dict[str, Any], operation: str, tool_name: str = "
         request_headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "Kurt/0.6.0 MCP",
+            "User-Agent": "Kurt/0.7.0 MCP",
         }
         for key, value in headers.items():
             request_headers[str(key)] = str(value)
@@ -148,7 +148,7 @@ def _http_mcp_session(server: Dict[str, Any], operation: str, tool_name: str = "
             "params": {
                 "protocolVersion": protocol_version,
                 "capabilities": {},
-                "clientInfo": {"name": "Kurt", "version": "0.6.0"},
+                "clientInfo": {"name": "Kurt", "version": "0.7.0"},
             },
         }, min(60, timeout), True)
         negotiated = initialize.get("protocolVersion")
@@ -253,7 +253,7 @@ def _mcp_session(server: Dict[str, Any], operation: str, tool_name: str = "", ar
         send("initialize", {
             "protocolVersion": "2024-11-05",
             "capabilities": {},
-            "clientInfo": {"name": "Kurt", "version": "0.6.0"},
+            "clientInfo": {"name": "Kurt", "version": "0.7.0"},
         }, min(60, timeout))
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}) + "\n")
         proc.stdin.flush()
