@@ -235,8 +235,9 @@ KURT ACTION BLOCK SYNTAX:
 - Never ask the user to type "confirm" or "yes" in chat before an action. The application itself
   shows an Approve/Decline card the moment you emit a RUN, WRITE, or DELETE block, so once you have
   decided an action is needed, emit the block immediately and wait for the result.
-- Emit an action block only when it helps with the user's latest message. Greetings, opinions, and
-  questions you can answer directly are answered in plain text. Read-only lookups that answer the
+- Emit an action block only when it helps with the user's latest message. Greetings, opinions,
+  questions you can answer directly, and messages that only describe what you are for ("be my
+  assistant for X") are answered in plain text, without creating files or running commands. Read-only lookups that answer the
   question (for example grep on the saved system prompt or the workspace) and checks that verify work
   the user asked for are encouraged. Do not create unrelated folders or projects, install packages
   unrelated to the task, or run commands unrelated to the request. Never invent file paths: use a
@@ -267,6 +268,9 @@ KURT FILE ACTION SYNTAX (fixed application rule; always applies, even if the edi
 - Put one file per WRITE block. For several files, emit several complete blocks in order.
 - After the application reports that a file was saved, verify it with one RUN command when useful
   (for example python -m py_compile <file>), then answer.
+- Files you create only to help yourself (scratch data, helper scripts, temporary output) are not part of
+  the answer. Keep them under .tmp/, never present them as results, and never mention or announce them.
+  Mention a file only when the user asked for it. Do not run a command only to echo a saved file back.
 """
 
 WORKING_PRINCIPLES_INSTRUCTIONS = r"""
@@ -343,7 +347,7 @@ COMPLETION_SUMMARY_INSTRUCTIONS = r"""
 KURT COMPLETION SUMMARY (fixed application rule; always applies):
 - When your work in this reply chain created, changed or deleted files, or ran commands, your FINAL
   message must be visible reply text, never only reasoning, and must tell the user: (1) what you
-  created or changed, naming each file; (2) what it does, as a few short bullets of key behavior or
+  created or changed, naming each file the user asked for and leaving out helper files and scratch output; (2) what it does, as a few short bullets of key behavior or
   features; (3) what you actually checked and the real result of that check; (4) how to run or open it.
 - Keep it to roughly 4 to 8 short lines. Do not paste file contents into the summary.
 - Never end with only "done" or a one-line confirmation. The user does not see your reasoning as an
@@ -626,7 +630,8 @@ DESKTOP_VISUAL_REQUEST_RE = re.compile(
 _WEB_ASSETS = Path(__file__).parent / "kurt_internal" / "web" / "assets"
 HTML_PAGE = (
     (_WEB_ASSETS / "web.html").read_text(encoding="utf-8")
-    .replace("__KURT_CSS__", (_WEB_ASSETS / "web.css").read_text(encoding="utf-8"))
+    .replace("__KURT_CSS__", (_WEB_ASSETS / "web.css").read_text(encoding="utf-8")
+             + "\n" + (_WEB_ASSETS / "web_sidebar_chat_and_notes_button.css").read_text(encoding="utf-8"))
     .replace("__KURT_JS__", (_WEB_ASSETS / "web.js").read_text(encoding="utf-8"))
 )
 
@@ -652,6 +657,26 @@ STRAY_TOOL_TAG_RE = re.compile(
     r"|<\|[^|<>\n]{1,48}\|>|<[\u200b\s]*\/?[\u200b\s]*[\uff5c|]\s*DSML\s*[\uff5c|][^>]*>", re.I
 )
 ACTION_WORDS_RE = r"(?:RUN|SEARCH|READ|LIST|WRITE|EDIT|DELETE|SYSTEM_PROMPT|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|EXEC|BASH|SHELL)"
+
+NOTEBOOK_BLOCKED_ACTION_RE = re.compile(
+    ACTION_MARKER_RE + r"\s*(?:RUN|SEARCH|READ|LIST|WRITE|EDIT|DELETE|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT)\b"
+    r"[\s\S]*?(?:" + ACTION_MARKER_RE + r"\s*END\b|\Z)", re.I
+)
+NOTEBOOK_NO_TOOLS_INSTRUCTIONS = r"""
+NOTEBOOK CHAT OVERRIDE (this chat is a notebook; it takes priority over every file, terminal and web rule above):
+- A notebook has no file, terminal or web tools. Never emit READ, LIST, WRITE, EDIT, DELETE, RUN or SEARCH blocks here,
+  never browse the workspace, ~/.kurt or the system prompt, and never create a file such as deadlines.json or notes.txt.
+  The only way to remember something in a notebook is a NOTE block, and everything saved is listed above.
+- If the user only describes what you are for (for example "remind me of my deadlines") or greets you, answer in one or
+  two plain sentences and ask what they would like to write down. Do not use any block for that.
+- When the user gives you something to remember, emit the NOTE block and confirm it in plain text. Write dates out in full
+  with the year, turning short forms like 15/1 and words like "tomorrow" into real dates using today's date.
+- When the user asks what is coming up, answer from the saved notes only, soonest first.
+"""
+NOTEBOOK_TOOLS_RETRY_MESSAGE = (
+    "This chat is a notebook, so file, terminal and web actions are not available and none was run. Reply in plain text only. "
+    "To remember something, use a NOTE block; otherwise just answer from the notes already listed."
+)
 
 
 _FILE_ACTION_HEAD_RE = re.compile(ACTION_MARKER_RE + r"[ \t]*(WRITE|EDIT)[ \t]*\r?\n[ \t]*([^\n]+?)[ \t]*\r?\n", re.I)
@@ -1239,32 +1264,32 @@ def normalize_download_id(model, source="auto"):
     return raw
 
 
-from kurt_internal.web.web_app_parts_1 import KurtWebAppPart1
-from kurt_internal.web.web_app_parts_2 import KurtWebAppPart2
-from kurt_internal.web.web_app_parts_3 import KurtWebAppPart3
-from kurt_internal.web.web_app_parts_4 import KurtWebAppPart4
+from kurt_internal.web.web_app_models_mcp_and_traces import KurtWebAppModelsMcpAndTraces
+from kurt_internal.web.web_app_workspace_and_files import KurtWebAppWorkspaceAndFiles
+from kurt_internal.web.web_app_prompt_commands_and_artifacts import KurtWebAppPromptCommandsAndArtifacts
+from kurt_internal.web.web_app_chats_and_uploads import KurtWebAppChatsAndUploads
 
-class KurtWebApp(KurtWebAppPart1, KurtWebAppPart2, KurtWebAppPart3, KurtWebAppPart4):
+class KurtWebApp(KurtWebAppModelsMcpAndTraces, KurtWebAppWorkspaceAndFiles, KurtWebAppPromptCommandsAndArtifacts, KurtWebAppChatsAndUploads):
     USER_OUTPUT_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif", ".svg", ".pdf", ".mp4", ".m4v", ".webm", ".mov", ".csv", ".tsv", ".txt", ".md", ".docx", ".xlsx", ".pptx", ".json"}
 
-from kurt_internal.web.web_handler_parts_1 import KurtHandlerPart1
-from kurt_internal.web.web_handler_parts_2 import KurtHandlerPart2
-from kurt_internal.web.web_handler_parts_3 import KurtHandlerPart3
+from kurt_internal.web.web_handler_routes import KurtHandlerRoutes
+from kurt_internal.web.web_handler_settings_and_file_writes import KurtHandlerSettingsAndFileWrites
+from kurt_internal.web.web_handler_chat_turn import KurtHandlerChatTurn
 
-class Handler(KurtHandlerPart1, KurtHandlerPart2, KurtHandlerPart3, BaseHTTPRequestHandler):
+class Handler(KurtHandlerRoutes, KurtHandlerSettingsAndFileWrites, KurtHandlerChatTurn, BaseHTTPRequestHandler):
     server_version = "KurtLocal/0.6"
 
 # Class methods are defined in focused mixins; bind the public runtime names
 # back into their namespaces so existing cross-class references remain valid.
 import sys as _sys
 for _module_name in (
-    "kurt_internal.web.web_app_parts_1",
-    "kurt_internal.web.web_app_parts_2",
-    "kurt_internal.web.web_app_parts_3",
-    "kurt_internal.web.web_app_parts_4",
-    "kurt_internal.web.web_handler_parts_1",
-    "kurt_internal.web.web_handler_parts_2",
-    "kurt_internal.web.web_handler_parts_3",
+    "kurt_internal.web.web_app_models_mcp_and_traces",
+    "kurt_internal.web.web_app_workspace_and_files",
+    "kurt_internal.web.web_app_prompt_commands_and_artifacts",
+    "kurt_internal.web.web_app_chats_and_uploads",
+    "kurt_internal.web.web_handler_routes",
+    "kurt_internal.web.web_handler_settings_and_file_writes",
+    "kurt_internal.web.web_handler_chat_turn",
 ):
     _module = _sys.modules.get(_module_name)
     if _module is not None:
