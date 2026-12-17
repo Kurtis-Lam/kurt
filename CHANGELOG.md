@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.2] - 2026-12-17
+
+### Fixed
+- Kurt starts again: the notebook module was left on the old shared-notebook version, which crashed the browser app at launch with `module 'kurt_notebook' has no attribute 'legacy_notes'`.
+- The notebook sidebar list, the New notebook button and the notes button in the browser app now work with per-chat notebooks.
+
+### Removed
+- Stale notebook form styles and the unused `misc.txt` build note.
+
 ## [0.8.1] - 2026-12-17
 
 ### Changed
