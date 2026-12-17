@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.3] - 2026-12-17
+
+### Fixed
+- Notebook replies are no longer cut off when Kurt mentions the `@@@ NOTE` marker in a sentence; only real NOTE blocks are hidden.
+- Notebook chats no longer get the automatic "emit an action block" nudges, so Kurt answers in plain text when there is nothing to save yet.
+
 ## [0.8.2] - 2026-12-17
 
 ### Fixed
