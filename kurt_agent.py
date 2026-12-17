@@ -979,11 +979,11 @@ class Agent:
         self.last_result = ""
 
 
-from kurt_internal.agents.agent_swarm_parts_1 import AgentSwarmPart1
-from kurt_internal.agents.agent_swarm_parts_2 import AgentSwarmPart2
-from kurt_internal.agents.agent_swarm_parts_3 import AgentSwarmPart3
+from kurt_internal.agents.agent_swarm_state_and_messaging import AgentSwarmStateAndMessaging
+from kurt_internal.agents.agent_swarm_generation_and_loops import AgentSwarmGenerationAndLoops
+from kurt_internal.agents.agent_swarm_tools_and_workers import AgentSwarmToolsAndWorkers
 
-class AgentSwarm(AgentSwarmPart1, AgentSwarmPart2, AgentSwarmPart3):
+class AgentSwarm(AgentSwarmStateAndMessaging, AgentSwarmGenerationAndLoops, AgentSwarmToolsAndWorkers):
     """Coordinated multi-agent runtime, composed from focused method groups."""
 
 
@@ -1009,9 +1009,9 @@ def chat_history(host, chat_id):
 
 import sys as _sys
 for _module_name in (
-    "kurt_internal.agents.agent_swarm_parts_1",
-    "kurt_internal.agents.agent_swarm_parts_2",
-    "kurt_internal.agents.agent_swarm_parts_3",
+    "kurt_internal.agents.agent_swarm_state_and_messaging",
+    "kurt_internal.agents.agent_swarm_generation_and_loops",
+    "kurt_internal.agents.agent_swarm_tools_and_workers",
 ):
     _module = _sys.modules.get(_module_name)
     if _module is not None:
