@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.5] - 2026-12-17
+
+### Removed
+- The four starter prompt buttons on the new chat screen: Understand my project, Build a feature, Generate a file and Debug code.
+
 ## [0.8.4] - 2026-12-17
 
 ### Fixed
