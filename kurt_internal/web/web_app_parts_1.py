@@ -59,6 +59,7 @@ class KurtWebAppPart1:
                         self.register_mcp_media(media_path)
             saved_chat.pop('mode', None)
             saved_chat.setdefault('linked_folder', '')
+        self.migrate_legacy_notebook()
         self.save_chats()
         self.prune_traces()
         self.download_job = None
@@ -666,11 +667,19 @@ class KurtWebAppPart1:
         }
 
     def save_chats(self):
-        self.chats = sorted(
+        ordered = sorted(
             self.chats,
             key=lambda item: (bool(item.get("pinned")), item.get("updated", 0)),
             reverse=True,
-        )[:MAX_CHATS]
+        )
+        kept, plain = [], 0
+        for item in ordered:
+            if notebook.is_notebook(item):
+                kept.append(item)
+            elif plain < MAX_CHATS:
+                kept.append(item)
+                plain += 1
+        self.chats = kept
         _atomic_json(CHATS_FILE, self.chats)
 
     def record_usage(self, chat_id, model, route, input_tokens, output_tokens, estimated, seconds):
