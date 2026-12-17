@@ -626,9 +626,9 @@ HTML_PAGE = r'''<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kurt</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -6 30 28'%3E%3Crect x='-5' y='-6' width='30' height='28' rx='6' fill='%23262624'/%3E%3Cpath fill='%233dd66e' d='M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -6 30 28'%3E%3Crect x='-5' y='-6' width='30' height='28' rx='6' fill='%231f1f1f'/%3E%3Cpath fill='%234c8df6' d='M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z'/%3E%3C/svg%3E">
 <script>try{if(localStorage.getItem('kurt-side-collapsed')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('kurt-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{const t=localStorage.getItem('kurt-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 /* ==========================================================================
    Kurt web UI
@@ -639,33 +639,18 @@ HTML_PAGE = r'''<!doctype html>
 /* 1 · Tokens ------------------------------------------------------------- */
 :root{
  color-scheme:light;
- --bg:#faf9f5;--side:#f4f3ec;--panel:#fff;--raise:#f0eee6;--raise2:#e8e6dc;--code:#f5f4ee;
- --line:rgba(31,30,29,.10);--line2:rgba(31,30,29,.18);
- --text:#1f1e1d;--muted:#6f6e68;--faint:#9a988f;
- --accent:#1f8a4c;--accent-hover:#187540;--accent-ink:#fff;--accent-text:#1a7a43;--accent-soft:rgba(31,138,76,.11);
- --ok:#2f7d4f;--info:#2f6fb0;--warn:#a86a00;--bad:#c0392b;--danger:#c0392b;--amber:#a86a00;
- --ok-soft:rgba(47,125,79,.12);--info-soft:rgba(47,111,176,.12);--warn-soft:rgba(168,106,0,.12);--bad-soft:rgba(192,57,43,.10);
- --shadow-sm:0 1px 2px rgba(31,30,29,.05),0 4px 16px rgba(31,30,29,.06);
- --shadow:0 12px 40px rgba(31,30,29,.14),0 2px 8px rgba(31,30,29,.06);
- --scrim:rgba(31,30,29,.38);
- --tk-kw:#8a3fb5;--tk-str:#2b7a25;--tk-com:#8a897f;--tk-num:#a35b00;--tk-fn:#0b6a99;--tk-ty:#8a6a00;
- --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
- --serif:"Tiempos Text","Iowan Old Style","Palatino Linotype",Charter,Georgia,"Times New Roman",serif;
- --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
- --ease:cubic-bezier(.22,.8,.26,1);--side-w:288px;--top-h:56px;--col:768px;
+ --bg:#ffffff;--side:#f7f7f8;--panel:#ffffff;--raise:#f0f0f1;--raise2:#e4e4e7;--code:#f7f7f8;--line:#e7e7ea;--line2:#d6d6da;--text:#18181b;--muted:#63636b;--faint:#95959d;--accent:#1a73e8;--accent-hover:#1765cc;--accent-ink:#ffffff;--accent-soft:rgba(26,115,232,.10);--ok:#52525b;--ok-soft:rgba(82,82,91,.10);--info-soft:rgba(26,115,232,.10);--warn:#a15c00;--warn-soft:rgba(161,92,0,.10);--bad:#c5221f;--bad-soft:rgba(197,34,31,.09);--tk-kw:#8430ce;--tk-str:#b3541e;--tk-num:#1967d2;--tk-fn:#185abc;--tk-ty:#9a6700;
+ --accent-text:var(--accent);--info:var(--accent);--amber:var(--warn);--danger:var(--bad);--tk-com:var(--faint);
+ --shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 12px 32px rgba(0,0,0,.14);--scrim:rgba(0,0,0,.4);
+ --sans:"Google Sans Text","Google Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:var(--sans);
+ --mono:"Google Sans Code",ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+ --ease:cubic-bezier(.2,0,0,1);--side-w:260px;--top-h:48px;--col:760px;
 }
 :root[data-theme=dark]{
  color-scheme:dark;
- --bg:#262624;--side:#1f1e1d;--panel:#30302e;--raise:#3a3936;--raise2:#45443f;--code:#1f1e1d;
- --line:rgba(250,249,245,.09);--line2:rgba(250,249,245,.17);
- --text:#f0eee6;--muted:#a6a49b;--faint:#77756d;
- --accent:#2c9a5a;--accent-hover:#38ae69;--accent-ink:#fff;--accent-text:#6fd49a;--accent-soft:rgba(61,214,110,.14);
- --ok:#6cc08a;--info:#6aaee8;--warn:#e2b747;--bad:#ef7b72;--danger:#ef7b72;--amber:#e2b747;
- --ok-soft:rgba(108,192,138,.14);--info-soft:rgba(106,174,232,.14);--warn-soft:rgba(226,183,71,.14);--bad-soft:rgba(239,123,114,.13);
- --shadow-sm:0 1px 2px rgba(0,0,0,.2),0 4px 18px rgba(0,0,0,.2);
- --shadow:0 14px 44px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.25);
- --scrim:rgba(0,0,0,.55);
- --tk-kw:#c4a1f0;--tk-str:#a5d37a;--tk-com:#7f8d84;--tk-num:#e9b872;--tk-fn:#7cc6ea;--tk-ty:#e6c46b;
+ --bg:#181818;--side:#131313;--panel:#1f1f1f;--raise:#2a2a2a;--raise2:#353535;--code:#1f1f1f;--line:#2b2b2b;--line2:#3a3a3a;--text:#e6e6e6;--muted:#a1a1a1;--faint:#717171;--accent:#4c8df6;--accent-hover:#6ba1f8;--accent-ink:#ffffff;--accent-soft:rgba(76,141,246,.16);--ok:#c7c7c7;--ok-soft:rgba(199,199,199,.12);--info-soft:rgba(76,141,246,.15);--warn:#e2b347;--warn-soft:rgba(226,179,71,.14);--bad:#f28b82;--bad-soft:rgba(242,139,130,.14);--tk-kw:#c792ea;--tk-str:#f0a57a;--tk-num:#8ab4f8;--tk-fn:#82aaff;--tk-ty:#e5c07b;
+ --accent-text:var(--accent);--info:var(--accent);--amber:var(--warn);--danger:var(--bad);--tk-com:var(--faint);
+ --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 16px 40px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);
 }
 html.side-collapsed{--side-w:0px}
 
@@ -1598,6 +1583,70 @@ html.side-collapsed .menu-btn{display:inline-grid}
 /* Performance while a modal is open: pause ambient animation */
 body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.live .mark,body.modal-open .chip,body.modal-open .chat-row.enter,body.modal-open .think-head.live .think-label{animation:none!important}
 
+/* 10 · Surface ----------------------------------------------------------- */
+body{font-size:14px}
+button{border-radius:8px}
+button.primary,.send,.approval-allow,.ad-btn.primary{font-weight:500}
+.sidebar>*{min-width:238px}
+.brand b{font-size:15px;font-weight:600}
+.nav-btn{border:1px solid var(--line);background:var(--panel);font-size:13px}
+.nav-btn.new .ico{background:none;color:var(--muted);width:18px;height:18px}
+.nav-btn.new:hover .ico{transform:none}
+.chat-row{min-height:32px;border-radius:8px}
+.chat-item{font-size:13px;padding:6px 10px}
+.status-dot{display:none}
+.avatar{width:26px;height:26px;background:var(--raise2);color:var(--text)}
+.avatar.big{width:72px;height:72px}
+.topbar{border-bottom:1px solid var(--line)}
+.chat-title{font-size:13px}
+.theme-seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;flex:none}
+.theme-seg button{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12.5px}
+.theme-seg button[aria-pressed=true]{background:var(--raise2);color:var(--text)}
+.theme-seg .ic{width:14px;height:14px}
+.topbar .theme-seg span{display:none}
+.welcome h1{font-size:26px;font-weight:500}
+.welcome .mark.xl{width:32px;height:25.6px}
+.chip{border-radius:8px;border-color:var(--line);font-size:13px}
+.message{margin-bottom:22px}
+.message.user{justify-content:stretch}
+.message.user .bubble{order:-1;flex:1;max-width:none;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;font-size:14px}
+:root[data-theme=light] .message.user .bubble{background:var(--side)}
+.content{font-size:14.5px;line-height:1.7}
+.content h1{font-size:20px}.content h2{font-size:17px}.content h3{font-size:15px}
+.think-head{font-size:13px}
+.work-log{border-left:0;margin-left:0}
+.work-log.open .work-log-body{padding:4px 0}
+.work-step{margin:4px 0;padding:6px 10px 6px 26px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.work-step::before{left:10px;top:1.05em;width:6px;height:6px}
+.codebox,.approval-pause,.artifact-trigger,.agent-board{border-radius:10px;box-shadow:none}
+.approval-actions{justify-content:flex-end;background:transparent}
+.approval-result{order:-1;margin:0 auto 0 0}
+.composer{border-radius:14px;padding:12px 10px 8px 14px;gap:8px}
+.composer:focus-within{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.composer textarea{font-size:14px;min-height:44px}
+.compose-bottom{margin-left:-6px}
+.plus-btn{width:30px;height:30px;border:0;border-radius:999px}
+.mode-toggle{border:0;background:var(--raise);border-radius:999px}
+.mode-toggle button{border-radius:999px;padding:4px 10px}
+.send{width:30px;height:30px;border-radius:999px}
+.send:disabled{background:var(--raise2);border-color:var(--raise2);color:var(--faint);opacity:1}
+.send.busy .ic{display:none}
+.send.busy::after{content:"";width:12px;height:12px;border:2px solid var(--faint);border-top-color:transparent;border-radius:50%;animation:adSpin .8s linear infinite}
+.pop,.chat-context-menu,.slash-menu,.custom-select-menu{border-radius:12px}
+.artifact-pane,.agent-dock{margin:0;border-width:0 0 0 1px;border-color:var(--line);border-radius:0;background:var(--side);box-shadow:none}
+.artifact-pane-head{background:var(--side)}
+.ad-btn{border-radius:8px}
+.ad-tabs{margin:0;padding:0 14px;gap:16px;border-radius:0;background:transparent;border-bottom:1px solid var(--line)}
+.ad-tabs button{flex:0 0 auto;padding:8px 0;border-radius:0;border-bottom:2px solid transparent}
+.ad-tabs button.on{background:transparent;box-shadow:none;border-bottom-color:var(--accent)}
+.ac{border-radius:10px;background:var(--panel)}
+.ac-av{width:28px;height:28px;font-size:12px}
+.ac-head{grid-template-columns:28px minmax(0,1fr) auto 16px}
+.ac-now{border-radius:8px}
+.modal,.app-dialog{border-radius:16px}
+.settings-nav-btn{border-radius:8px;font-size:13px}
+.settings-panel>h3,.modal-head h2{font-size:18px;font-weight:600}
+
 /* Responsive ------------------------------------------------------------- */
 @media(max-width:1000px){.chat-path{max-width:30vw}}
 @media(max-width:700px){
@@ -1634,7 +1683,9 @@ body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.li
  .artifact-pane-prompt-actions{align-items:flex-start;flex-direction:column}
  .artifact-pane-prompt-actions button{width:100%}
  .ap-btn span{display:none}
- .welcome h1{font-size:28px}
+ .welcome h1{font-size:22px}
+ .topbar .theme-seg button{padding:4px 6px}
+ .chat-title{max-width:36vw}
 }
 </style></head>
 <body>
@@ -1656,6 +1707,7 @@ body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.li
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></symbol>
+<symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
 <symbol id="i-agent" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="2.8"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.4 10 6.8 14.8M13.6 10l3.6 4.8"/></symbol>
@@ -1676,13 +1728,13 @@ body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.li
 <div id="chatList" class="chat-list"></div>
 <div class="side-bottom">
 <button class="profile" id="sidebarSettings" type="button" aria-label="Open settings"><span class="avatar" id="profileAvatar"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><span class="profile-text"><b id="profileName">Kurt</b><small><span class="status-dot"></span>Local workspace</small></span></button>
-<button class="icon-btn" id="themeBtn" type="button" title="Switch colour theme" aria-label="Switch colour theme"><svg class="ic"><use id="themeIcon" href="#i-moon"/></svg></button>
 </div>
 </aside>
 <div class="stage">
 <header class="topbar">
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open sidebar" title="Open sidebar"><svg class="ic"><use href="#i-sidebar"/></svg></button>
 <div class="titles"><div class="title-line"><div id="chatTitle" class="chat-title">New chat</div><span id="chatPath" class="chat-path" title=""></span></div><div id="chatMeta" class="chat-meta"></div></div>
+<div class="theme-seg" role="group" aria-label="Appearance"><button type="button" data-theme-pref="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-system"/></svg><span>System</span></button><button type="button" data-theme-pref="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button><button type="button" data-theme-pref="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button></div>
 <button class="icon-btn" id="chatFilesBtn" type="button" title="Files in this chat" aria-label="Files in this chat" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-folder"/></svg></button>
 <button class="icon-btn" id="exportChatBtn" title="Download chat history" aria-label="Download chat history"><svg class="ic"><use href="#i-download"/></svg></button>
 </header>
@@ -1704,9 +1756,10 @@ body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.li
 <button class="icon-btn plus-btn" id="contextBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="Add files, link a folder, or use tools" aria-label="Add files, link a folder, or use tools"><svg class="ic"><use href="#i-plus"/></svg></button>
 <button class="link-folder-btn" id="linkFolderBtn" type="button" title="Linked folder. Click to change or unlink it"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Link folder</span></button>
 <div class="mode-toggle" id="modeToggle" role="group" aria-label="Chat mode"><button type="button" data-mode="normal" class="on" aria-pressed="true" title="Normal: one reply per message"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Normal</button><button type="button" data-mode="agent" aria-pressed="false" title="Agent: a lead and subagents work continuously until stopped"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>Agent</button></div>
+<div class="route-picker" id="routePicker"><button class="route-current" id="routeCurrent" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="route-name">Choose model</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 </div>
 <div class="compose-right">
-<div class="route-picker" id="routePicker"><button class="route-current" id="routeCurrent" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="route-name">Choose model</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div><select id="topModel" hidden aria-label="Selected model route"></select><input id="composerFiles" type="file" multiple hidden>
+<select id="topModel" hidden aria-label="Selected model route"></select><input id="composerFiles" type="file" multiple hidden>
 <button class="send" id="sendBtn" title="Send message" aria-label="Send message" disabled><svg class="ic"><use href="#i-up"/></svg></button>
 </div>
 </div>
@@ -1751,6 +1804,7 @@ body.modal-open .status-dot,body.modal-open .message,body.modal-open .message.li
 <div class="settings-panel-area">
 <section class="settings-panel active" data-settings-panel="general">
 <h3>Profile</h3><div class="profile-edit"><span class="avatar big" id="profilePreview"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><div class="profile-fields"><div class="field"><label for="profileNameInput">Your name</label><input id="profileNameInput" maxlength="60" autocomplete="off" placeholder="What should Kurt call you?"></div><div class="row"><input type="file" id="profileAvatarFile" accept="image/*" hidden><button type="button" id="profileAvatarBtn">Upload picture</button><button type="button" class="ghost" id="profileAvatarRemove">Remove picture</button><button type="button" class="primary" id="saveProfile">Save name</button></div></div></div>
+<h3>Appearance</h3><div class="field"><div class="theme-seg" style="justify-self:start" role="group" aria-label="Appearance"><button type="button" data-theme-pref="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-system"/></svg><span>System</span></button><button type="button" data-theme-pref="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button><button type="button" data-theme-pref="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button></div></div>
 <h3>General</h3><div class="inline-note">Each conversation gets a private workspace. Kurt can read any file accessible to your macOS account and can propose changes to any of them. Use Link folder in the composer to make a chosen folder this session’s working root. File changes, deletions, and commands ask for approval unless Always allow is on.</div>
 <div class="always-allow-row"><input type="checkbox" id="shareLocation"><label for="shareLocation"><b>Share date, time and location</b><small>Kurt always knows today's date and your local time from your computer's clock. With this on, it also looks up your public IP address and approximate location so it can answer questions about where you are. Turn this off to stop the lookup.</small></label></div>
 <div class="always-allow-row"><input type="checkbox" id="alwaysAllow"><label for="alwaysAllow"><b>Always allow</b><small>Kurt writes, modifies, and deletes files and runs commands anywhere your account can, without asking each time. Turn this off to be asked again.</small></label></div>
@@ -1928,9 +1982,9 @@ function positionRouteFlyout(){
  const rect=trigger.getBoundingClientRect(),width=menu.offsetWidth;
  const above=rect.top-16,below=innerHeight-rect.bottom-16,up=above>=Math.min(320,below);
  menu.style.maxHeight=Math.max(200,Math.min(460,up?above:below))+'px';
- menu.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.right-width))+'px';
- if(up){menu.style.top='auto';menu.style.bottom=(innerHeight-rect.top+8)+'px';menu.style.transformOrigin='bottom right'}
- else{menu.style.bottom='auto';menu.style.top=(rect.bottom+8)+'px';menu.style.transformOrigin='top right'}
+ menu.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.left))+'px';
+ if(up){menu.style.top='auto';menu.style.bottom=(innerHeight-rect.top+8)+'px';menu.style.transformOrigin='bottom left'}
+ else{menu.style.bottom='auto';menu.style.top=(rect.bottom+8)+'px';menu.style.transformOrigin='top left'}
 }
 function closeRouteFlyout(){const menu=$('routeFlyout');if(menu&&!menu.hidden){menu.hidden=true;menu.setAttribute('aria-hidden','true');$('routeCurrent')?.setAttribute('aria-expanded','false')}}
 function routeMenuItems(menu){return Array.from(menu.querySelectorAll('.rf-item'))}
@@ -2251,7 +2305,7 @@ function hint(){
 }
 
 
-function setBusy(b){state.busy=b;const btn=$('sendBtn');btn.querySelector('use').setAttribute('href','#i-up');btn.title=b?'Kurt is working. You can send again when it finishes.':'Send message';btn.setAttribute('aria-label',btn.title);updateSend()}
+function setBusy(b){state.busy=b;const btn=$('sendBtn');btn.classList.toggle('busy',b);btn.title=b?'Kurt is working. You can send again when it finishes.':'Send message';btn.setAttribute('aria-label',btn.title);updateSend()}
 function cancelRun(){if(state.abort)state.abort.abort();state.abort=null;state.run++;setBusy(false)}
 function responseModelLabel(ref){if(!ref)return'';const item=state.models.find(m=>m.ref===ref);return item?`${item.label||item.name||item.model} · ${item.provider}`:String(ref)}
 function setResponseMeta(node,stats,model){const el=node?.querySelector('.response-metrics');if(!el)return;const parts=[];const label=responseModelLabel(model);if(label)parts.push(label);const speed=Number(stats?.tokens_per_second);if(Number.isFinite(speed)&&speed>0)parts.push(`${stats?.tokens_estimated?'~':''}${speed.toFixed(speed<10?1:0)} tok/s`);el.textContent=parts.join(' · ');if(stats?.tokens_estimated)el.title='Token rate is estimated from generated text length because the provider did not report output-token usage.'}
@@ -2760,7 +2814,10 @@ function greeting(){
  return lastGreeting.split('{n}').join(greetingName());
 }
 function showWelcome(){clearArtifactPane();setEmpty(true);follow=true;$('messages').innerHTML='<div class="welcome"><svg class="mark xl" viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg><h1>'+esc(greeting())+'</h1></div>';$('chips').innerHTML=SUGGESTIONS.map(s=>'<button class="chip" data-prompt="'+esc(s[1])+'"><svg class="ic" aria-hidden="true"><use href="#'+s[2]+'"/></svg>'+esc(s[0])+'</button>').join('');document.querySelectorAll('#chips [data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;autosize();updateSend();$('prompt').focus()})}
-function syncThemeIcon(){const dark=document.documentElement.dataset.theme!=='light';$('themeIcon').setAttribute('href',dark?'#i-sun':'#i-moon');$('themeBtn').title=dark?'Switch to light theme':'Switch to dark theme'}
+const systemLight=matchMedia('(prefers-color-scheme: light)');
+let themePref='system';try{themePref=localStorage.getItem('kurt-theme')||'system'}catch(error){}
+function applyTheme(){document.documentElement.dataset.theme=themePref==='system'?(systemLight.matches?'light':'dark'):themePref;document.querySelectorAll('[data-theme-pref]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePref===themePref)))}
+function setThemePref(pref){const root=document.documentElement;root.classList.add('theme-fade');setTimeout(()=>root.classList.remove('theme-fade'),420);themePref=pref;try{localStorage.setItem('kurt-theme',pref)}catch(error){}applyTheme()}
 function closeChatMenu(){const menu=$('chatContextMenu');if(!menu.classList.contains('open')&&!menu.childElementCount)return;menu.classList.remove('open');clearTimeout(menu._t);menu._t=setTimeout(()=>{if(!menu.classList.contains('open')){menu.replaceChildren();menu.removeAttribute('data-chat-id')}},220)}
 function openChatMenu(chatId,x,y){const chat=state.chats.find(item=>item.id===chatId);if(!chat)return;const menu=$('chatContextMenu');menu.replaceChildren();menu.dataset.chatId=chatId;const add=(label,action,cls='')=>{const button=document.createElement('button');button.type='button';button.className=cls;button.textContent=label;button.onclick=()=>{closeChatMenu();action()};menu.appendChild(button)};add(chat.pinned?'Unpin chat':'Pin chat',()=>togglePinChat(chatId,!chat.pinned));add('Rename chat',()=>renameChat(chatId,chat.title||''));const divider=document.createElement('div');divider.className='menu-divider';menu.appendChild(divider);add('Delete chat',()=>deleteChat(chatId),'danger');clearTimeout(menu._t);menu.classList.add('open');const rect={width:menu.offsetWidth,height:menu.offsetHeight};menu.style.left=Math.max(8,Math.min(x,innerWidth-rect.width-8))+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-rect.height-8))+'px'}
 function updateChatSelectionToolbar(){
@@ -3285,7 +3342,7 @@ const AG_PATHS={
 };
 function agIcon(kind){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(AG_PATHS[kind]||AG_PATHS.note)+'</svg>'}
 function agEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=text;return el}
-function agHue(name){if(name==='lead')return 150;let h=7;for(const c of String(name))h=(h*33+c.charCodeAt(0))%360;return h}
+function agHue(name){if(name==='lead')return 217;let h=7;for(const c of String(name))h=(h*33+c.charCodeAt(0))%360;return [262,330,18,42,190,350,290,230][h%8]}
 function agTint(el,name){el.style.setProperty('--h',String(agHue(name)))}
 function agNow(){const a=state.agent;return Date.now()/1000+(a?a.skew:0)}
 function agClock(ts){return new Date(ts*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
@@ -4008,7 +4065,7 @@ async function handleComposerFiles(){const picker=$('composerFiles');if(!picker.
 async function startDownload(){const model=$('downloadModel').value.trim();if(!model){toast('Enter a model ID, repository or URL');return}try{const d=await api('/api/download',{model,source:$('downloadSource').value});$('downloadCaption').textContent='Queued: '+model;$('localDownloadStatus').textContent='Download queued: '+model;$('downloadModel').value='';toast('Download started in background');pollDownload()}catch(e){toast(e.message)}}
 async function pollDownload(){try{const d=await api('/api/download/status');const job=d.job;if(!job)return;const percent=job.total?job.completed/job.total*100:0;$('downloadFill').style.width=(job.state==='done'?100:percent)+'%';$('downloadCaption').textContent=job.state==='running'?`${job.model} · ${percent.toFixed(1)}% · ${job.human}`:`${job.model} · ${job.state}${job.error?' · '+job.error:''}`;if(job.state==='done'){await refreshBootstrap();$('localDownloadStatus').textContent=job.model+' installed successfully.';toast('Model download complete')}else if(job.state==='error'){$('localDownloadStatus').textContent=job.error||'Download failed';toast(job.error||'Download failed')}else{$('localDownloadStatus').textContent=job.model+' · '+percent.toFixed(1)+'% · '+job.human;setTimeout(pollDownload,1000)}}catch(e){console.error(e)}}
 $('sidebarSettings').onclick=openSettings;$('chatSearch').oninput=()=>renderChats();wirePlusMenu();$('composerFiles').onchange=handleComposerFiles;$('topModel').onchange=async()=>{renderRoutePicker();try{await api('/api/settings',{default_route:$('topModel').value});$('settingsModel').value=$('topModel').value;syncSelect($('settingsModel'));state.settings.default_route=$('topModel').value;toast('Chat route selected')}catch(error){toast(error.message)}};$('settingsModel').onchange=()=>{$('topModel').value=$('settingsModel').value;$('topModel').dispatchEvent(new Event('change',{bubbles:true}))};$('saveSettings').onclick=saveSettings;$('shareLocation').onchange=async()=>{const box=$('shareLocation'),value=box.checked;try{await api('/api/settings',{share_location:value});state.settings.share_location=value;toast(value?'Kurt can now see your date, time and location':'Kurt no longer looks up your location')}catch(error){box.checked=!value;toast(error.message)}};$('alwaysAllow').onchange=async()=>{const box=$('alwaysAllow'),value=box.checked;if(value&&!await confirmInApp('Turn on Always allow?','Kurt will write, modify, and delete files and run commands without asking you first, anywhere your account has permission. You can turn this off at any time.','Always allow',true)){box.checked=false;return}try{await api('/api/settings',{always_allow:value});state.settings.always_allow=value;hint();toast(value?'Always allow is on':'Always allow is off')}catch(error){box.checked=!value;toast(error.message)}};$('reloadSettings').onclick=()=>refreshBootstrap(true).then(()=>toast('Settings reloaded')).catch(error=>toast(error.message));$('systemPrompt').addEventListener('input',()=>{$('systemPrompt').dataset.dirty='1'});$('addKey').onclick=async()=>{const value=$('keyValue').value.trim();if(!value){toast('Enter an API key');return}try{await api('/api/settings',{key_action:'add',provider:$('keyProvider').value,group:'default',label:$('keyLabel').value,value});$('keyValue').value='';await refreshBootstrap();toast('API key saved locally')}catch(error){toast(error.message)}};$('keySort').onchange=()=>{state.keySort=$('keySort').value;renderKeys()};$('addFailoverMember').onclick=()=>addFailoverMember();$('saveFailoverGroup').onclick=saveFailoverGroup;$('cancelFailoverGroup').onclick=resetFailoverForm;$('refreshFiles').onclick=browseFiles;$('selectCurrentFolder').onclick=()=>{const path=$('fileFolder').value.trim();if(!state.selectedFolders.includes(path))state.selectedFolders.push(path);renderPendingUploads();toast('Current folder staged for this chat')};$('chooseLocalFiles').onclick=()=>$('localFiles').click();$('chooseLocalFolder').onclick=()=>$('localFolder').click();$('localFiles').onchange=()=>stageLocalFiles($('localFiles'));$('localFolder').onchange=()=>stageLocalFiles($('localFolder'));$('attachFiles').onclick=()=>{if(!state.chatId&&!state.selectedFiles.length&&!state.selectedFolders.length){$('filesModal').classList.remove('show');updateSend();toast('Files will be added when you send your first message');return}attachFiles()};$('startDownload').onclick=startDownload;document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>$(button.dataset.close).classList.remove('show'));document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.onclick=event=>{if(event.target===backdrop)backdrop.classList.remove('show')});document.addEventListener('click',event=>{if(!event.target.closest('#chatContextMenu,.chat-more'))closeChatMenu();if(!event.target.closest('.custom-select'))closeCustomSelects();if(!event.target.closest('#routePicker,#routeFlyout'))closeRouteFlyout();if(!event.target.closest('#plusMenu,#contextBtn'))closePlusMenu()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeChatMenu();closeCustomSelects();closeRouteFlyout();closePlusMenu()}});
-const toggleSidebar=()=>{if(matchMedia('(max-width:700px)').matches){document.body.classList.toggle('nav-open')}else{const collapsed=document.documentElement.classList.toggle('side-collapsed');try{localStorage.setItem('kurt-side-collapsed',collapsed?'1':'0')}catch(error){}}};$('menuBtn').onclick=toggleSidebar;$('sideToggle').onclick=toggleSidebar;$('scrim').onclick=()=>document.body.classList.remove('nav-open');document.querySelector('.sidebar').addEventListener('click',event=>{if(event.target.closest('.chat-item,#newChat,#sidebarSettings'))document.body.classList.remove('nav-open')});$('exportChatBtn').onclick=downloadChatHistory;wireChatFiles();$('themeBtn').onclick=()=>{const root=document.documentElement;root.classList.add('theme-fade');setTimeout(()=>root.classList.remove('theme-fade'),420);const theme=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;try{localStorage.setItem('kurt-theme',theme)}catch(error){}syncThemeIcon()};syncThemeIcon();enhanceAllSelects();
+const toggleSidebar=()=>{if(matchMedia('(max-width:700px)').matches){document.body.classList.toggle('nav-open')}else{const collapsed=document.documentElement.classList.toggle('side-collapsed');try{localStorage.setItem('kurt-side-collapsed',collapsed?'1':'0')}catch(error){}}};$('menuBtn').onclick=toggleSidebar;$('sideToggle').onclick=toggleSidebar;$('scrim').onclick=()=>document.body.classList.remove('nav-open');document.querySelector('.sidebar').addEventListener('click',event=>{if(event.target.closest('.chat-item,#newChat,#sidebarSettings'))document.body.classList.remove('nav-open')});$('exportChatBtn').onclick=downloadChatHistory;wireChatFiles();document.querySelectorAll('[data-theme-pref]').forEach(b=>b.onclick=()=>setThemePref(b.dataset.themePref));systemLight.addEventListener('change',applyTheme);applyTheme();enhanceAllSelects();
 (()=>{const sync=()=>document.body.classList.toggle('modal-open',!!document.querySelector('.modal-backdrop.show,.dialog-backdrop.show'));const observer=new MutationObserver(sync);document.querySelectorAll('.modal-backdrop,.dialog-backdrop').forEach(node=>observer.observe(node,{attributes:true,attributeFilter:['class']}));sync()})();
 $('showApiModelForm').onclick=()=>openApiModelForm(null);$('cancelApiModel').onclick=closeApiModelForm;$('addApiModel').onclick=saveApiModel;
 makeSortable($('failoverMembers'),'.failover-member-row');
