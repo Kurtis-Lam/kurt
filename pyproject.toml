@@ -20,3 +20,7 @@ version = {file = "VERSION.txt"}
 
 [tool.setuptools]
 py-modules = ["kurt", "providers", "kurt_web", "kurt_sandbox", "kurt_integrations", "kurt_agent", "kurt_docs", "kurt_notebook", "kurt_version"]
+packages = ["kurt_internal", "kurt_internal.cli", "kurt_internal.agents", "kurt_internal.web", "kurt_internal.web.assets"]
+
+[tool.setuptools.package-data]
+"kurt_internal.web.assets" = ["web.html", "web.css", "web.js"]
