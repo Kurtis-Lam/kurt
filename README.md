@@ -16,6 +16,7 @@ Kurt supports local models through Ollama and hosted models through providers su
 - **Sandboxed execution** — Commands are restricted through Kurt's execution environment.
 - **Multi-agent workflows** — Agent mode can delegate certain tasks to read-only subagents.
 - **Project-aware coding** — Link a project directory and let Kurt work with its files.
+- **Notebook** — Tell Kurt about a quiz, deadline or preference in the browser and it remembers it across chats.
 - **Skills** — Extend Kurt with reusable instructions and workflows.
 - **MCP integrations** — Connect external tools through Model Context Protocol servers.
 - **Conversation continuity** — Continue conversations across the browser and terminal.
@@ -173,6 +174,12 @@ When Kurt proposes a command or file change, you can review the command or diff 
 | `/help` | Display help |
 | `/exit` | Exit Kurt |
 
+## Notebook
+
+Say something like "I have a quiz tomorrow" in the browser interface and Kurt saves it with its date. You can ask Kurt to change, complete or delete a note, or do it yourself from **Notebook** in the sidebar.
+
+Notes are stored in `~/.kurt/notebook.json`. Open and completed notes, along with today's date, are included in the prompt sent to the selected model, including hosted providers. The terminal interface and agent teams do not update the notebook.
+
 ## Skills
 
 Skills extend Kurt with reusable instructions and workflows.
@@ -205,6 +212,7 @@ Kurt's browser and terminal interfaces share core data stored locally.
 | Configuration and model settings | `~/.kurt/` |
 | Conversations | `~/.kurt/chats.json` |
 | Browser settings | `~/.kurt/web_settings.json` |
+| Notebook | `~/.kurt/notebook.json` |
 | Custom browser skills | `~/.kurt/web_skills/` |
 | Private conversation workspaces | `~/.kurt/web_workspaces/` |
 | Conversation Python environments | `~/.kurt/web_envs/` |
