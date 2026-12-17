@@ -846,7 +846,7 @@ class KurtHandlerChatTurn:
                         })
                         continue
 
-                retry_reason = file_action_retry_reason(raw, tool_actions) if not tool_actions and not notebook_changes else ""
+                retry_reason = file_action_retry_reason(raw, tool_actions) if not tool_actions and not notebook_changes and not notebook.is_notebook(chat) else ""
                 if retry_reason and file_action_retries < 2 and round_index < max_rounds - 1:
                     file_action_retries += 1
                     log_step("The model described a file change but did not emit a usable WRITE block. Asking it to emit the block.", False, status="Retrying…",
@@ -918,7 +918,7 @@ class KurtHandlerChatTurn:
                         "content": "The application rejected these file changes during syntax/structure validation:\n" + details + "\nFix the reported problems, provide a concise Change summary, and return complete corrected file actions. Do not claim checks passed unless they do.",
                     })
                     continue
-                if not tool_actions and not notebook_changes and stall_nudges < 3 and round_index < max_rounds - 1:
+                if not tool_actions and not notebook_changes and not notebook.is_notebook(chat) and stall_nudges < 3 and round_index < max_rounds - 1:
                     stall_probe = K.BLOCK_RE.sub("", strip_unsupported_actions(split_thinking(raw)[1])).strip()
                     last_failed = bool(work_recap) and work_recap[-1][0] == "command" and not work_recap[-1][2]
                     promises = re.search(r"(?i)\b(let me|i(?:'|’)ll|i will|i(?:'|’)m going to|next,? i|now i|going to)\b", stall_probe)
