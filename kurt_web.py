@@ -38,6 +38,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
+import kurt_notebook as notebook
+
 import kurt as K
 import kurt_docs as KD
 from kurt_sandbox import is_code_file, validate_content, run_workspace_command
@@ -1687,6 +1689,12 @@ button.primary,.send,.approval-allow,.ad-btn.primary{font-weight:500}
  .topbar .theme-seg button{padding:4px 6px}
  .chat-title{max-width:36vw}
 }
+.nb-count{margin-left:auto;color:var(--muted);font-size:12px}
+.nb-form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.nb-form input{background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font:inherit;min-width:0}
+.nb-form #notebookText{flex:1 1 220px}
+.nb-row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.nb-row.done b{text-decoration:line-through;color:var(--muted)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1723,6 +1731,7 @@ button.primary,.send,.approval-allow,.ad-btn.primary{font-weight:500}
 <aside class="sidebar">
 <div class="brand"><span class="logo"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><b>Kurt</b><button class="icon-btn side-toggle" id="sideToggle" type="button" title="Close sidebar" aria-label="Close sidebar"><svg class="ic"><use href="#i-sidebar"/></svg></button></div>
 <button class="nav-btn new" id="newChat"><span class="ico"><svg class="ic"><use href="#i-plus"/></svg></span>New chat</button>
+<button class="nav-btn" id="openNotebook" type="button"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>Notebook<span class="nb-count" id="notebookCount"></span></button>
 <div class="search-box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="chatSearch" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"></div>
 <div class="chat-select-bar" id="chatSelectBar" hidden><label><input id="selectAllChats" type="checkbox"> All</label><span id="selectedChatCount">0 selected</span><button id="deleteSelectedChats" type="button" class="danger" disabled>Delete</button><button id="cancelChatSelect" type="button" class="ghost">Done</button></div>
 <div id="chatList" class="chat-list"></div>
@@ -1790,6 +1799,11 @@ button.primary,.send,.approval-allow,.ad-btn.primary{font-weight:500}
 </aside>
 </main>
 </div></div>
+<div class="modal-backdrop" id="notebookModal"><div class="modal"><div class="modal-head"><h2>Notebook</h2><button class="icon-btn" data-close="notebookModal" aria-label="Close notebook" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="modal-body">
+<p class="inline-note">Tell Kurt something like “I have a quiz tomorrow” and it is saved here. You can also add or change notes yourself.</p>
+<div class="nb-form"><input id="notebookText" type="text" maxlength="500" placeholder="New note" aria-label="Note text"><input id="notebookDue" type="date" aria-label="Due date"><button class="primary" id="notebookSave" type="button">Add</button><button class="ghost" id="notebookCancel" type="button" hidden>Cancel</button></div>
+<div id="notebookList"></div>
+</div></div></div>
 <div class="modal-backdrop" id="settingsModal"><div class="modal settings-modal"><div class="modal-head"><h2>Settings</h2><button class="icon-btn" data-close="settingsModal" aria-label="Close settings" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="modal-body settings-body">
 <nav class="settings-nav" aria-label="Settings sections">
 <button class="settings-nav-btn active" type="button" data-settings-tab="general">General</button>
@@ -2087,7 +2101,7 @@ function wirePlusMenu(){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function stripUnsupportedActions(src){let text=String(src||'');const opener=/<think(?:ing)?>/i.exec(text),closer=/<\/think(?:ing)?>/i.exec(text);if(closer&&(!opener||closer.index<opener.index))text=text.slice(closer.index+closer[0].length);return text
- .replace(/@\s*@\s*@\s*(?:RUN|SEARCH|READ|LIST|WRITE|EDIT|SYSTEM_PROMPT|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|$)/gi,'')
+ .replace(/@\s*@\s*@\s*(?:RUN|SEARCH|READ|LIST|WRITE|EDIT|SYSTEM_PROMPT|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|NOTE|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|$)/gi,'')
  .replace(/<think(?:ing)?>[\s\S]*?(?:<\/think(?:ing)?>|$)/gi,'')
  .replace(/<\/think(?:ing)?>/gi,'')
  .replace(/<\|tool_call_(?:start|begin)\|>[\s\S]*?(?:<\|tool_call_end\|>|$)/gi,'')
@@ -3302,7 +3316,7 @@ async function send(){
     else if(event.type==='draft'){raw+=event.text||'';if(!node.__live||!Object.keys(node.__live).length)node.querySelector('.assistant-status').textContent='Writing…';queue()}
     else if(event.type==='reasoning'){if(!thinkStart)thinkStart=performance.now();modelRationale+=event.text||'';node.querySelector('.assistant-status').textContent='Thinking…';showReasoning(true)}
     else if(event.type==='reasoning_reset'){const entries=node.__worklog||[];const entry=node.__thinkingEntry;if(entry){const at=entries.indexOf(entry);if(at>=0)entries.splice(at,1);node.__thinkingEntry=null;setThink(node,entries)}modelRationale='';blockRationale=''}
-    else if(event.type==='done'){pending=false;raw=event.content||'';const parsed=splitResponseRationale(raw,false);reasoning=event.reasoning||modelRationale||parsed.rationale||'';const safe=stripUnsupportedActions(parsed.answer);contentEl.innerHTML=safe?renderMarkdown(safe):'';bindCopy(node);typesetMath(contentEl);bindFileLinks(contentEl);node.dataset.raw=safe;node.__worklog=Array.isArray(event.worklog)?event.worklog.slice():(node.__worklog||[]);node.__thinkingEntry=null;setThink(node,node.__worklog);node.__thinkSeconds=Number(event.thinking_seconds)||Number(event.stats&&event.stats.thought_seconds)||0;setResponseMeta(node,event.stats,event.model);node.__live={};const streamedTerminals=[...(node.__terminals?.values()||[])];node.__artifacts=[...(event.artifacts||[]),...streamedTerminals.filter(item=>!(event.artifacts||[]).some(a=>a.path===item.path))];renderArtifactTriggers(node.querySelector('.message-artifacts'),node.__artifacts);setTitle(event.title||'Conversation',[event.model||''].filter(Boolean).join(' · '));scrollEnd();await refreshChats().catch(error=>console.warn('Could not refresh the chat list after generation:',error))}
+    else if(event.type==='done'){refreshNotebook();pending=false;raw=event.content||'';const parsed=splitResponseRationale(raw,false);reasoning=event.reasoning||modelRationale||parsed.rationale||'';const safe=stripUnsupportedActions(parsed.answer);contentEl.innerHTML=safe?renderMarkdown(safe):'';bindCopy(node);typesetMath(contentEl);bindFileLinks(contentEl);node.dataset.raw=safe;node.__worklog=Array.isArray(event.worklog)?event.worklog.slice():(node.__worklog||[]);node.__thinkingEntry=null;setThink(node,node.__worklog);node.__thinkSeconds=Number(event.thinking_seconds)||Number(event.stats&&event.stats.thought_seconds)||0;setResponseMeta(node,event.stats,event.model);node.__live={};const streamedTerminals=[...(node.__terminals?.values()||[])];node.__artifacts=[...(event.artifacts||[]),...streamedTerminals.filter(item=>!(event.artifacts||[]).some(a=>a.path===item.path))];renderArtifactTriggers(node.querySelector('.message-artifacts'),node.__artifacts);setTitle(event.title||'Conversation',[event.model||''].filter(Boolean).join(' · '));scrollEnd();await refreshChats().catch(error=>console.warn('Could not refresh the chat list after generation:',error))}
     else if(event.type==='error')throw new Error(event.message||'The model request failed');
    }
   }
@@ -3958,6 +3972,16 @@ async function renderUsage(){
 async function openUsage(){await openSettings();activateSettingsTab('usage')}
 function activateSettingsTab(tab){if(tab==='usage')renderUsage();document.querySelectorAll('[data-settings-tab]').forEach(button=>button.classList.toggle('active',button.dataset.settingsTab===tab));document.querySelectorAll('[data-settings-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.settingsPanel===tab));const area=document.querySelector('.settings-panel-area');if(area)area.scrollTop=0}
 document.querySelectorAll('[data-settings-tab]').forEach(b=>b.onclick=()=>activateSettingsTab(b.dataset.settingsTab));
+let notebookNotes=[],notebookEditing=null;
+function notebookWhen(due){if(!due)return'No date';const day=new Date(due+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);const diff=Math.round((day-today)/86400000),label=day.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});return diff===0?'Today · '+label:diff===1?'Tomorrow · '+label:diff<0?'Past · '+label:label}
+function resetNotebookForm(){notebookEditing=null;$('notebookText').value='';$('notebookDue').value='';$('notebookSave').textContent='Add';$('notebookCancel').hidden=true}
+function renderNotebook(){const open=notebookNotes.filter(n=>!n.done).length;$('notebookCount').textContent=open||'';const root=$('notebookList');root.innerHTML='';if(!notebookNotes.length){root.innerHTML='<div class="empty">Nothing saved yet.</div>';return}
+ const sorted=[...notebookNotes].sort((a,b)=>(a.done-b.done)||(a.due||'9999').localeCompare(b.due||'9999')||a.id-b.id);
+ sorted.forEach(note=>{const row=document.createElement('div');row.className='key-row nb-row'+(note.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!note.done;check.setAttribute('aria-label','Mark done');check.onchange=()=>changeNotebook({action:'update',id:note.id,done:check.checked});const info=document.createElement('div');info.className='grow';const title=document.createElement('b');title.textContent=note.text;const when=document.createElement('small');when.textContent='#'+note.id+' · '+notebookWhen(note.due);info.append(title,when);const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.onclick=()=>{notebookEditing=note.id;$('notebookText').value=note.text;$('notebookDue').value=note.due||'';$('notebookSave').textContent='Save';$('notebookCancel').hidden=false;$('notebookText').focus()};const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete';remove.onclick=async()=>{if(await changeNotebook({action:'delete',id:note.id})&&notebookEditing===note.id)resetNotebookForm()};row.append(check,info,edit,remove);root.appendChild(row)})}
+async function refreshNotebook(){try{notebookNotes=(await api('/api/notebook')).notes||[];renderNotebook()}catch(error){toast(error.message)}}
+async function changeNotebook(body){try{notebookNotes=(await api('/api/notebook',body)).notes||[];renderNotebook();return true}catch(error){toast(error.message);renderNotebook();return false}}
+async function saveNotebookNote(){const text=$('notebookText').value.trim();if(!text){toast('Write a note first');return}const body={action:notebookEditing===null?'add':'update',text,due:$('notebookDue').value};if(notebookEditing!==null)body.id=notebookEditing;if(await changeNotebook(body))resetNotebookForm()}
+$('openNotebook').onclick=()=>{resetNotebookForm();$('notebookModal').classList.add('show');document.body.classList.remove('nav-open');refreshNotebook()};$('notebookSave').onclick=saveNotebookNote;$('notebookCancel').onclick=resetNotebookForm;$('notebookText').onkeydown=event=>{if(event.key==='Enter'&&!event.isComposing)saveNotebookNote()};
 async function openSettings(){activateSettingsTab('general');$('settingsModal').classList.add('show');try{await refreshBootstrap()}catch(error){toast('Settings could not be refreshed: '+error.message)}}
 $('refreshUsage').onclick=renderUsage;$('resetUsage').onclick=async()=>{if(!await confirmInApp('Reset usage statistics','Delete all recorded token usage? This cannot be undone.','Reset',true))return;try{await api('/api/usage/reset',{approved:true});await renderUsage();toast('Usage statistics reset')}catch(error){toast(error.message)}};$('connectMcpServer').onclick=saveMcpServer;$('cancelMcpEdit').onclick=resetMcpForm;$('mcpServerTransport').onchange=toggleMcpTransportFields;$('saveSkill').onclick=saveSkillForm;$('cancelSkillEdit').onclick=resetSkillForm;
 function setAvatar(el,src){if(!el)return;el.textContent='';if(src){const img=document.createElement('img');img.alt='';img.src=src;el.appendChild(img)}else{el.innerHTML='<svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg>'}}
@@ -4064,7 +4088,7 @@ function openComposerFilePicker(){const picker=$('composerFiles');if(!picker)ret
 async function handleComposerFiles(){const picker=$('composerFiles');if(!picker.files||!picker.files.length)return;stageLocalFiles(picker);updateSend();$('prompt').focus()}
 async function startDownload(){const model=$('downloadModel').value.trim();if(!model){toast('Enter a model ID, repository or URL');return}try{const d=await api('/api/download',{model,source:$('downloadSource').value});$('downloadCaption').textContent='Queued: '+model;$('localDownloadStatus').textContent='Download queued: '+model;$('downloadModel').value='';toast('Download started in background');pollDownload()}catch(e){toast(e.message)}}
 async function pollDownload(){try{const d=await api('/api/download/status');const job=d.job;if(!job)return;const percent=job.total?job.completed/job.total*100:0;$('downloadFill').style.width=(job.state==='done'?100:percent)+'%';$('downloadCaption').textContent=job.state==='running'?`${job.model} · ${percent.toFixed(1)}% · ${job.human}`:`${job.model} · ${job.state}${job.error?' · '+job.error:''}`;if(job.state==='done'){await refreshBootstrap();$('localDownloadStatus').textContent=job.model+' installed successfully.';toast('Model download complete')}else if(job.state==='error'){$('localDownloadStatus').textContent=job.error||'Download failed';toast(job.error||'Download failed')}else{$('localDownloadStatus').textContent=job.model+' · '+percent.toFixed(1)+'% · '+job.human;setTimeout(pollDownload,1000)}}catch(e){console.error(e)}}
-$('sidebarSettings').onclick=openSettings;$('chatSearch').oninput=()=>renderChats();wirePlusMenu();$('composerFiles').onchange=handleComposerFiles;$('topModel').onchange=async()=>{renderRoutePicker();try{await api('/api/settings',{default_route:$('topModel').value});$('settingsModel').value=$('topModel').value;syncSelect($('settingsModel'));state.settings.default_route=$('topModel').value;toast('Chat route selected')}catch(error){toast(error.message)}};$('settingsModel').onchange=()=>{$('topModel').value=$('settingsModel').value;$('topModel').dispatchEvent(new Event('change',{bubbles:true}))};$('saveSettings').onclick=saveSettings;$('shareLocation').onchange=async()=>{const box=$('shareLocation'),value=box.checked;try{await api('/api/settings',{share_location:value});state.settings.share_location=value;toast(value?'Kurt can now see your date, time and location':'Kurt no longer looks up your location')}catch(error){box.checked=!value;toast(error.message)}};$('alwaysAllow').onchange=async()=>{const box=$('alwaysAllow'),value=box.checked;if(value&&!await confirmInApp('Turn on Always allow?','Kurt will write, modify, and delete files and run commands without asking you first, anywhere your account has permission. You can turn this off at any time.','Always allow',true)){box.checked=false;return}try{await api('/api/settings',{always_allow:value});state.settings.always_allow=value;hint();toast(value?'Always allow is on':'Always allow is off')}catch(error){box.checked=!value;toast(error.message)}};$('reloadSettings').onclick=()=>refreshBootstrap(true).then(()=>toast('Settings reloaded')).catch(error=>toast(error.message));$('systemPrompt').addEventListener('input',()=>{$('systemPrompt').dataset.dirty='1'});$('addKey').onclick=async()=>{const value=$('keyValue').value.trim();if(!value){toast('Enter an API key');return}try{await api('/api/settings',{key_action:'add',provider:$('keyProvider').value,group:'default',label:$('keyLabel').value,value});$('keyValue').value='';await refreshBootstrap();toast('API key saved locally')}catch(error){toast(error.message)}};$('keySort').onchange=()=>{state.keySort=$('keySort').value;renderKeys()};$('addFailoverMember').onclick=()=>addFailoverMember();$('saveFailoverGroup').onclick=saveFailoverGroup;$('cancelFailoverGroup').onclick=resetFailoverForm;$('refreshFiles').onclick=browseFiles;$('selectCurrentFolder').onclick=()=>{const path=$('fileFolder').value.trim();if(!state.selectedFolders.includes(path))state.selectedFolders.push(path);renderPendingUploads();toast('Current folder staged for this chat')};$('chooseLocalFiles').onclick=()=>$('localFiles').click();$('chooseLocalFolder').onclick=()=>$('localFolder').click();$('localFiles').onchange=()=>stageLocalFiles($('localFiles'));$('localFolder').onchange=()=>stageLocalFiles($('localFolder'));$('attachFiles').onclick=()=>{if(!state.chatId&&!state.selectedFiles.length&&!state.selectedFolders.length){$('filesModal').classList.remove('show');updateSend();toast('Files will be added when you send your first message');return}attachFiles()};$('startDownload').onclick=startDownload;document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>$(button.dataset.close).classList.remove('show'));document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.onclick=event=>{if(event.target===backdrop)backdrop.classList.remove('show')});document.addEventListener('click',event=>{if(!event.target.closest('#chatContextMenu,.chat-more'))closeChatMenu();if(!event.target.closest('.custom-select'))closeCustomSelects();if(!event.target.closest('#routePicker,#routeFlyout'))closeRouteFlyout();if(!event.target.closest('#plusMenu,#contextBtn'))closePlusMenu()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeChatMenu();closeCustomSelects();closeRouteFlyout();closePlusMenu()}});
+refreshNotebook();$('sidebarSettings').onclick=openSettings;$('chatSearch').oninput=()=>renderChats();wirePlusMenu();$('composerFiles').onchange=handleComposerFiles;$('topModel').onchange=async()=>{renderRoutePicker();try{await api('/api/settings',{default_route:$('topModel').value});$('settingsModel').value=$('topModel').value;syncSelect($('settingsModel'));state.settings.default_route=$('topModel').value;toast('Chat route selected')}catch(error){toast(error.message)}};$('settingsModel').onchange=()=>{$('topModel').value=$('settingsModel').value;$('topModel').dispatchEvent(new Event('change',{bubbles:true}))};$('saveSettings').onclick=saveSettings;$('shareLocation').onchange=async()=>{const box=$('shareLocation'),value=box.checked;try{await api('/api/settings',{share_location:value});state.settings.share_location=value;toast(value?'Kurt can now see your date, time and location':'Kurt no longer looks up your location')}catch(error){box.checked=!value;toast(error.message)}};$('alwaysAllow').onchange=async()=>{const box=$('alwaysAllow'),value=box.checked;if(value&&!await confirmInApp('Turn on Always allow?','Kurt will write, modify, and delete files and run commands without asking you first, anywhere your account has permission. You can turn this off at any time.','Always allow',true)){box.checked=false;return}try{await api('/api/settings',{always_allow:value});state.settings.always_allow=value;hint();toast(value?'Always allow is on':'Always allow is off')}catch(error){box.checked=!value;toast(error.message)}};$('reloadSettings').onclick=()=>refreshBootstrap(true).then(()=>toast('Settings reloaded')).catch(error=>toast(error.message));$('systemPrompt').addEventListener('input',()=>{$('systemPrompt').dataset.dirty='1'});$('addKey').onclick=async()=>{const value=$('keyValue').value.trim();if(!value){toast('Enter an API key');return}try{await api('/api/settings',{key_action:'add',provider:$('keyProvider').value,group:'default',label:$('keyLabel').value,value});$('keyValue').value='';await refreshBootstrap();toast('API key saved locally')}catch(error){toast(error.message)}};$('keySort').onchange=()=>{state.keySort=$('keySort').value;renderKeys()};$('addFailoverMember').onclick=()=>addFailoverMember();$('saveFailoverGroup').onclick=saveFailoverGroup;$('cancelFailoverGroup').onclick=resetFailoverForm;$('refreshFiles').onclick=browseFiles;$('selectCurrentFolder').onclick=()=>{const path=$('fileFolder').value.trim();if(!state.selectedFolders.includes(path))state.selectedFolders.push(path);renderPendingUploads();toast('Current folder staged for this chat')};$('chooseLocalFiles').onclick=()=>$('localFiles').click();$('chooseLocalFolder').onclick=()=>$('localFolder').click();$('localFiles').onchange=()=>stageLocalFiles($('localFiles'));$('localFolder').onchange=()=>stageLocalFiles($('localFolder'));$('attachFiles').onclick=()=>{if(!state.chatId&&!state.selectedFiles.length&&!state.selectedFolders.length){$('filesModal').classList.remove('show');updateSend();toast('Files will be added when you send your first message');return}attachFiles()};$('startDownload').onclick=startDownload;document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>$(button.dataset.close).classList.remove('show'));document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.onclick=event=>{if(event.target===backdrop)backdrop.classList.remove('show')});document.addEventListener('click',event=>{if(!event.target.closest('#chatContextMenu,.chat-more'))closeChatMenu();if(!event.target.closest('.custom-select'))closeCustomSelects();if(!event.target.closest('#routePicker,#routeFlyout'))closeRouteFlyout();if(!event.target.closest('#plusMenu,#contextBtn'))closePlusMenu()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeChatMenu();closeCustomSelects();closeRouteFlyout();closePlusMenu()}});
 const toggleSidebar=()=>{if(matchMedia('(max-width:700px)').matches){document.body.classList.toggle('nav-open')}else{const collapsed=document.documentElement.classList.toggle('side-collapsed');try{localStorage.setItem('kurt-side-collapsed',collapsed?'1':'0')}catch(error){}}};$('menuBtn').onclick=toggleSidebar;$('sideToggle').onclick=toggleSidebar;$('scrim').onclick=()=>document.body.classList.remove('nav-open');document.querySelector('.sidebar').addEventListener('click',event=>{if(event.target.closest('.chat-item,#newChat,#sidebarSettings'))document.body.classList.remove('nav-open')});$('exportChatBtn').onclick=downloadChatHistory;wireChatFiles();document.querySelectorAll('[data-theme-pref]').forEach(b=>b.onclick=()=>setThemePref(b.dataset.themePref));systemLight.addEventListener('change',applyTheme);applyTheme();enhanceAllSelects();
 (()=>{const sync=()=>document.body.classList.toggle('modal-open',!!document.querySelector('.modal-backdrop.show,.dialog-backdrop.show'));const observer=new MutationObserver(sync);document.querySelectorAll('.modal-backdrop,.dialog-backdrop').forEach(node=>observer.observe(node,{attributes:true,attributeFilter:['class']}));sync()})();
 $('showApiModelForm').onclick=()=>openApiModelForm(null);$('cancelApiModel').onclick=closeApiModelForm;$('addApiModel').onclick=saveApiModel;
@@ -4089,7 +4113,7 @@ THINK_TAG_RE = re.compile(r"<(/)?think(?:ing)?>", re.I)
 THINK_RE = re.compile(r"<think(?:ing)?>([\s\S]*?)(?:</think(?:ing)?>|\Z)", re.I)
 ACTION_TAIL_RE = re.compile(ACTION_MARKER_RE + r"\s*(?:WRITE|EDIT|DELETE)\b[\s\S]*\Z", re.I)
 UNSUPPORTED_ACTION_BLOCK_RE = re.compile(
-    r"@\s*@\s*@\s*(?:RUN|SEARCH|SYSTEM_PROMPT|READ|LIST|DELETE|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|\Z)", re.I
+    r"@\s*@\s*@\s*(?:RUN|SEARCH|SYSTEM_PROMPT|READ|LIST|DELETE|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|NOTE|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|\Z)", re.I
 )
 TOOL_CALL_BLOCK_RE = re.compile(
     r"<\|tool_call_(?:start|begin)\|>[\s\S]*?(?:<\|tool_call_end\|>|\Z)"
@@ -6227,6 +6251,7 @@ class KurtWebApp:
                        "Kurt can generate it. Do not claim that you generated an image.")
         prompt += self.time_context_text()
         prompt += self.usage_context_text(chat_id)
+        prompt += notebook.prompt_text()
         try:
             snapshot_dir = self.chat_workspace(chat_id) / ".kurt"
             snapshot_dir.mkdir(parents=True, exist_ok=True)
@@ -7159,6 +7184,8 @@ class Handler(BaseHTTPRequestHandler):
                     "settings": {"model": K.MODEL, "default_route": self.app.settings.get("default_route", ""), "system_prompt": self.app.editable_system_prompt(), "allow_project_writes": bool(self.app.settings.get("allow_project_writes", False)), "always_allow": bool(self.app.settings.get("always_allow", False)), "user_name": str(self.app.settings.get("user_name") or ""), "user_avatar": str(self.app.settings.get("user_avatar") or ""), "share_location": bool(self.app.settings.get("share_location", True))},
                     "project_root": str(self.app.workspace()),
                 })
+            elif parsed.path == "/api/notebook":
+                self._json({"notes": notebook.load()})
             elif parsed.path == "/api/agent/poll":
                 args = parse_qs(parsed.query)
                 try:
@@ -7322,6 +7349,17 @@ class Handler(BaseHTTPRequestHandler):
             data = self._body()
             if parsed.path == "/api/settings":
                 self._settings(data)
+            elif parsed.path == "/api/notebook":
+                action = data.get("action")
+                if action == "add":
+                    notebook.add(data.get("text"), data.get("due"))
+                elif action == "update":
+                    notebook.update(data.get("id"), text=data.get("text"), due=data.get("due"), done=data.get("done"))
+                elif action == "delete":
+                    notebook.delete(data.get("id"))
+                else:
+                    raise ValueError("Unknown notebook action.")
+                self._json({"notes": notebook.load()})
             elif parsed.path == "/api/mcp/connect":
                 config = self.app.connect_mcp_server(data)
                 self._json({"ok": True, "server_id": config["id"], "tools_count": len(config.get("tools", []))})
@@ -8669,6 +8707,7 @@ class Handler(BaseHTTPRequestHandler):
             summary_requests = 0
             stall_nudges = 0
             work_recap = []
+            notebook_changes = []
             for round_index in range(max_rounds):
                 if round_index == 0 and DESKTOP_VISUAL_REQUEST_RE.search(user_text):
                     final_raw = (
@@ -8707,6 +8746,14 @@ class Handler(BaseHTTPRequestHandler):
                 if raw:
                     raw = ALT_ACTION_OPENER_RE.sub("\n@@@ ", raw)
                     raw = normalize_file_action_blocks(raw)
+                    noted = notebook.apply_actions(split_thinking(raw)[1])
+                    if noted:
+                        for ok, message in noted:
+                            log_step(message, ok, status="Updating notebook…")
+                            notebook_changes.append(message)
+                        raw = notebook.remove_actions(raw)
+                        if not re.search(r"\w", split_thinking(raw)[1]):
+                            raw += "\nHere is what happened in your notebook:"
                 if not raw:
                     final_raw = "Kurt did not return any response text. Check the selected model and provider configuration."
                     break
@@ -8975,7 +9022,7 @@ class Handler(BaseHTTPRequestHandler):
                         })
                         continue
 
-                retry_reason = file_action_retry_reason(raw, tool_actions) if not tool_actions else ""
+                retry_reason = file_action_retry_reason(raw, tool_actions) if not tool_actions and not notebook_changes else ""
                 if retry_reason and file_action_retries < 2 and round_index < max_rounds - 1:
                     file_action_retries += 1
                     log_step("The model described a file change but did not emit a usable WRITE block. Asking it to emit the block.", False, status="Retrying…",
@@ -9047,7 +9094,7 @@ class Handler(BaseHTTPRequestHandler):
                         "content": "The application rejected these file changes during syntax/structure validation:\n" + details + "\nFix the reported problems, provide a concise Change summary, and return complete corrected file actions. Do not claim checks passed unless they do.",
                     })
                     continue
-                if not tool_actions and stall_nudges < 3 and round_index < max_rounds - 1:
+                if not tool_actions and not notebook_changes and stall_nudges < 3 and round_index < max_rounds - 1:
                     stall_probe = K.BLOCK_RE.sub("", strip_unsupported_actions(split_thinking(raw)[1])).strip()
                     last_failed = bool(work_recap) and work_recap[-1][0] == "command" and not work_recap[-1][2]
                     promises = re.search(r"(?i)\b(let me|i(?:'|’)ll|i will|i(?:'|’)m going to|next,? i|now i|going to)\b", stall_probe)
@@ -9097,6 +9144,8 @@ class Handler(BaseHTTPRequestHandler):
                 artifact["path"] = candidate
                 artifacts_by_path[candidate] = artifact
             artifacts = list(artifacts_by_path.values())
+            if notebook_changes:
+                visible = (visible + "\n\n" + "\n".join("- 📓 " + item for item in dict.fromkeys(notebook_changes))).strip()
             if (visible or artifacts) and chat.get("title") in (None, "", "New conversation"):
                 chat["title"] = self.app.generate_chat_title(user_text, visible, model)
             if (not visible or not re.search(r"\w", visible)) and not artifacts:
