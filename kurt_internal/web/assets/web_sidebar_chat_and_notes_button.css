@@ -1,0 +1,118 @@
+/* Sidebar New chat / New notebook buttons, the position of your own messages,
+   and the notebook button in the top bar. Appended after web.css by kurt_web.py,
+   so these rules take precedence over the base styles. */
+
+:root {
+   --nav-hover: color-mix(in srgb, var(--text) 13%, transparent);
+   --nav-press: color-mix(in srgb, var(--text) 19%, transparent);
+}
+
+/* New chat and New notebook: plain at rest, a clear highlight only on hover. */
+.sidebar .nav-btn {
+   height: 26px;
+   min-height: 0;
+   padding: 0 8px;
+   gap: 8px;
+   border: 0;
+   border-radius: 7px;
+   background: transparent;
+   box-shadow: none;
+   outline: none;
+   color: var(--text);
+   font-size: 12.5px;
+   font-weight: 500;
+   line-height: 1;
+   transition: background-color .12s ease
+}
+
+.sidebar .nav-btn .ico {
+   width: 16px;
+   height: 16px;
+   background: none;
+   color: var(--muted);
+   transform: none
+}
+
+.sidebar .nav-btn .ic {
+   width: 14px;
+   height: 14px;
+   stroke-width: 2
+}
+
+.sidebar .nav-btn:focus {
+   background: transparent
+}
+
+.sidebar .nav-btn:hover {
+   background: var(--nav-hover)
+}
+
+.sidebar .nav-btn:active {
+   background: var(--nav-press);
+   transform: none
+}
+
+.sidebar .nav-btn:hover .ico {
+   color: var(--text)
+}
+
+.sidebar .nav-btn.new:hover .ico {
+   transform: none
+}
+
+.sidebar .nav-btn:focus-visible {
+   outline: 1.5px solid color-mix(in srgb, var(--text) 30%, transparent);
+   outline-offset: -1.5px
+}
+
+/* Your messages sit on the right. The copy button used to push the bubble left. */
+.message.user {
+   justify-content: flex-end
+}
+
+.message.user .bubble {
+   flex: 0 1 auto;
+   margin-left: 0;
+   margin-right: 0
+}
+
+.message.user .user-copy {
+   order: -1;
+   margin-left: auto;
+   margin-right: 0
+}
+
+/* Notebook button: the note count is a corner badge, so the icon stays centred
+   like the other top bar buttons. */
+.topbar .notes-btn {
+   position: relative;
+   display: inline-grid;
+   place-items: center
+}
+
+.topbar .notes-btn[hidden] {
+   display: none
+}
+
+.topbar .notes-btn .nb-count {
+   position: absolute;
+   top: 2px;
+   right: 1px;
+   box-sizing: border-box;
+   min-width: 15px;
+   height: 15px;
+   margin: 0;
+   padding: 0 4px;
+   border-radius: 8px;
+   background: var(--accent);
+   color: var(--accent-ink);
+   font-size: 10px;
+   font-weight: 600;
+   line-height: 15px;
+   text-align: center;
+   pointer-events: none
+}
+
+.topbar .notes-btn .nb-count:empty {
+   display: none
+}
