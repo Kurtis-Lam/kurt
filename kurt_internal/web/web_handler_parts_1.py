@@ -126,7 +126,10 @@ class KurtHandlerPart1:
                     "project_root": str(self.app.workspace()),
                 })
             elif parsed.path == "/api/notebook":
-                self._json({"notes": notebook.load()})
+                chat = self.app.get_chat(str((parse_qs(parsed.query).get("chat_id") or [""])[0]))
+                if not notebook.is_notebook(chat):
+                    raise ValueError("Notebook not found.")
+                self._json({"notes": notebook.notes_of(chat)})
             elif parsed.path == "/api/agent/poll":
                 args = parse_qs(parsed.query)
                 try:
@@ -140,6 +143,7 @@ class KurtHandlerPart1:
                     chats = [{
                         "id": c["id"], "title": c.get("title", "New conversation"),
                         "updated": c.get("updated", 0), "pinned": bool(c.get("pinned", False)),
+                        "notebook": notebook.is_notebook(c),
                     } for c in self.app.chats]
                 self._json({"chats": chats})
             elif parsed.path.startswith("/api/chats/"):
@@ -158,6 +162,8 @@ class KurtHandlerPart1:
                         "working_root": working_root,
                         "pinned": bool(chat.get("pinned", False)), "messages": chat.get("messages", []),
                         "agent_mode": isinstance(chat.get("agent"), dict),
+                        "notebook": notebook.is_notebook(chat),
+                        "notes": notebook.notes_of(chat),
                     })
             elif parsed.path == "/api/usage":
                 self._json(self.app.usage_summary())
@@ -290,17 +296,19 @@ class KurtHandlerPart1:
             data = self._body()
             if parsed.path == "/api/settings":
                 self._settings(data)
+            elif parsed.path == "/api/notebooks":
+                chat = self.app.create_notebook(data.get("name"))
+                self._json({"id": chat["id"]})
             elif parsed.path == "/api/notebook":
-                action = data.get("action")
-                if action == "add":
-                    notebook.add(data.get("text"), data.get("due"))
-                elif action == "update":
-                    notebook.update(data.get("id"), text=data.get("text"), due=data.get("due"), done=data.get("done"))
-                elif action == "delete":
-                    notebook.delete(data.get("id"))
-                else:
+                chat = self.app.get_chat(str(data.get("chat_id") or ""))
+                if not notebook.is_notebook(chat):
+                    raise ValueError("Notebook not found.")
+                if data.get("action") != "delete":
                     raise ValueError("Unknown notebook action.")
-                self._json({"notes": notebook.load()})
+                with self.app.lock:
+                    notebook.delete(chat, data.get("id"))
+                    self.app.save_chats()
+                self._json({"notes": notebook.notes_of(chat)})
             elif parsed.path == "/api/mcp/connect":
                 config = self.app.connect_mcp_server(data)
                 self._json({"ok": True, "server_id": config["id"], "tools_count": len(config.get("tools", []))})
@@ -502,7 +510,8 @@ class KurtHandlerPart1:
                     self._json({"ok": True, "pinned": chat["pinned"]})
                 elif data.get("clear"):
                     chat["messages"] = []
-                    chat["title"] = "New conversation"
+                    if not notebook.is_notebook(chat):
+                        chat["title"] = "New conversation"
                     chat["updated"] = time.time()
                     self.app.reset_chat_workspace(chat_id)
                     self.app.save_chats()
