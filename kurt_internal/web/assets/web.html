@@ -101,13 +101,6 @@
         <symbol id="i-clip" viewBox="0 0 24 24">
             <path d="m20 11.5-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" />
         </symbol>
-        <symbol id="i-code" viewBox="0 0 24 24">
-            <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
-        </symbol>
-        <symbol id="i-bug" viewBox="0 0 24 24">
-            <rect x="8" y="8" width="8" height="11" rx="4" />
-            <path d="M12 8V5.5M8 12.5H4.5M16 12.5h3.5M8.5 17 5.5 19M15.5 17l3 2M9 5.5 10.5 7M15 5.5 13.5 7" />
-        </symbol>
         <symbol id="i-book" viewBox="0 0 24 24">
             <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
             <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6" />
@@ -203,7 +196,6 @@
             <main class="main empty" id="main">
                 <section class="chat-area" id="chatArea">
                     <div id="messages" class="messages"></div>
-                    <div class="chips" id="chips"></div>
                     <button type="button" class="ag-strip" id="agentStrip" aria-label="Open the agent team view"><span
                             class="dots" id="agentStripDots"></span><span class="t" id="agentStripText"></span><span
                             class="go">Open team &rsaquo;</span></button>
@@ -411,7 +403,8 @@
                                     title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic"
                                         aria-hidden="true">
                                         <use href="#i-moon" />
-                                    </svg><span>Dark</span></button></div>
+                                    </svg><span>Dark</span></button>
+                            </div>
                         </div>
                         <h3>General</h3>
                         <div class="inline-note">Each conversation gets a private workspace. Kurt can read any file
@@ -457,7 +450,8 @@
                                 <code>bartowski/Llama-3.2-3B-Instruct-GGUF</code> (add <code>:Q4_K_M</code> to pick a
                                 quantization) or paste its URL. For the Ollama library or another registry, enter an ID
                                 such as <code>qwen2.5-coder:7b</code>. Downloads run in the background and progress
-                                appears at the top of Kurt.</p>
+                                appears at the top of Kurt.
+                            </p>
                             <div class="field"><label>Source</label><select id="downloadSource"
                                     aria-label="Download source">
                                     <option value="ollama" selected>Ollama library / registry</option>
@@ -583,7 +577,8 @@
                         <div class="inline-note">Tokens used by chat responses in this Kurt instance. Counts come from
                             the provider when it reports them; otherwise they are estimated from text length (about 4
                             characters per token) and marked with “~”. Open this view any time by typing
-                            <code>/usage</code> in the composer.</div>
+                            <code>/usage</code> in the composer.
+                        </div>
                         <div id="usageSummary"></div>
                         <div class="row"><button id="refreshUsage" type="button">Refresh</button><button id="resetUsage"
                                 type="button" class="danger">Reset statistics</button></div>
@@ -592,7 +587,8 @@
                         <h3>Skills</h3>
                         <div class="inline-note">Skills are reusable instruction packs. Type <code>/</code> in the
                             composer and choose a skill to apply it to one request. Custom skills are saved as local
-                            <code>SKILL.md</code> files under your Kurt configuration folder.</div>
+                            <code>SKILL.md</code> files under your Kurt configuration folder.
+                        </div>
                         <div id="skillsList"></div>
                         <div class="mcp-form">
                             <h4 id="skillFormTitle">Create a skill</h4>
