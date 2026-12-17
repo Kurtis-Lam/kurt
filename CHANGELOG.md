@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.4] - 2026-12-17
+
+### Fixed
+- The profile button stays at the bottom of the sidebar, instead of moving with the length of the chat and notebook lists.
+
 ## [0.8.3] - 2026-12-17
 
 ### Fixed
