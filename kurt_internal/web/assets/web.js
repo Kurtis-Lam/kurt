@@ -903,7 +903,6 @@ function downloadActiveArtifact() {
 }
 
 
-const SUGGESTIONS = [['Understand my project', 'Inspect the current project structure and explain its architecture.', 'i-search'], ['Build a feature', 'Help me plan and implement a new feature. Ask for any missing requirements first.', 'i-code'], ['Generate a file', 'Write a small utility script and return it as a file card.', 'i-file'], ['Debug code', 'Help me debug this issue. Start by asking for the relevant error and files.', 'i-bug']];
 const GREETINGS = {
   late: ['Still up{n}? Let’s build something.', 'Working late{n}. What’s on the list?', 'The quiet hours are the best ones{n}. What are we making?', 'Night owl mode{n}. What are we building?'],
   morning: ['Good morning{n}. What are we building?', 'Morning{n}. Ready when you are.', 'Rise and ship{n}. What’s first today?', 'Fresh start, fresh code{n}. Where do we begin?', 'Coffee in hand{n}? Let’s get going.', 'Hello{n}. Big plans this morning?'],
@@ -921,7 +920,7 @@ function greeting() {
   lastGreeting = pool[Math.floor(Math.random() * pool.length)];
   return lastGreeting.split('{n}').join(greetingName());
 }
-function showWelcome() { setNotebook(null); clearArtifactPane(); setEmpty(true); follow = true; $('messages').innerHTML = '<div class="welcome"><svg class="mark xl" viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg><h1>' + esc(greeting()) + '</h1></div>'; $('chips').innerHTML = SUGGESTIONS.map(s => '<button class="chip" data-prompt="' + esc(s[1]) + '"><svg class="ic" aria-hidden="true"><use href="#' + s[2] + '"/></svg>' + esc(s[0]) + '</button>').join(''); document.querySelectorAll('#chips [data-prompt]').forEach(b => b.onclick = () => { $('prompt').value = b.dataset.prompt; autosize(); updateSend(); $('prompt').focus() }) }
+function showWelcome() { setNotebook(null); clearArtifactPane(); setEmpty(true); follow = true; $('messages').innerHTML = '<div class="welcome"><svg class="mark xl" viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg><h1>' + esc(greeting()) + '</h1></div>' }
 const systemLight = matchMedia('(prefers-color-scheme: light)');
 let themePref = 'system'; try { themePref = localStorage.getItem('kurt-theme') || 'system' } catch (error) { }
 function applyTheme() { document.documentElement.dataset.theme = themePref === 'system' ? (systemLight.matches ? 'light' : 'dark') : themePref; document.querySelectorAll('[data-theme-pref]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themePref === themePref))) }
