@@ -1,0 +1,57 @@
+git add pyproject.toml
+git commit -m "Package internal modules and browser assets with Kurt."
+git add kurt.py
+git commit -m "Extract the terminal UI and CLI conversation-turn implementation."
+git add kurt_web.py
+git commit -m "Compose the browser application and HTTP handler from internal modules and load packaged assets."
+git add kurt_agent.py
+git commit -m "Compose the agent swarm from focused internal method groups."
+git add kurt_internal/__init__.py
+git commit -m "Create the internal implementation package."
+git add kurt_internal/cli/__init__.py
+git commit -m "Create the internal CLI implementation package."
+git add kurt_internal/cli/terminal_ui.py
+git commit -m "Move terminal interaction UI into its dedicated module."
+git add kurt_internal/cli/chat_turn.py
+git commit -m "Move CLI conversation-turn execution into its dedicated module."
+git add kurt_internal/agents/__init__.py
+git commit -m "Create the internal agent implementation package."
+git add kurt_internal/agents/agent_swarm_parts_1.py
+git commit -m "Split the first group of agent swarm methods into its own module."
+git add kurt_internal/agents/agent_swarm_parts_2.py
+git commit -m "Split the second group of agent swarm methods into its own module."
+git add kurt_internal/agents/agent_swarm_parts_3.py
+git commit -m "Split the final group of agent swarm methods into its own module."
+git add kurt_internal/web/__init__.py
+git commit -m "Create the internal browser implementation package."
+git add kurt_internal/web/web_app_parts_1.py
+git commit -m "Split the first browser application method group into its own module."
+git add kurt_internal/web/web_app_parts_2.py
+git commit -m "Split the second browser application method group into its own module."
+git add kurt_internal/web/web_app_parts_3.py
+git commit -m "Split the third browser application method group into its own module."
+git add kurt_internal/web/web_app_parts_4.py
+git commit -m "Split the final browser application method group into its own module."
+git add kurt_internal/web/web_handler_parts_1.py
+git commit -m "Split the first HTTP handler method group into its own module."
+git add kurt_internal/web/web_handler_parts_2.py
+git commit -m "Split the second HTTP handler method group into its own module."
+git add kurt_internal/web/web_handler_parts_3.py
+git commit -m "Split the final HTTP handler method group into its own module."
+git add kurt_internal/web/assets/__init__.py
+git commit -m "Create the packaged browser assets package."
+git add kurt_internal/web/assets/web.html
+git commit -m "Separate the browser page structure from the Python server module."
+git add kurt_internal/web/assets/web.css
+git commit -m "Separate browser styling into a standalone asset."
+git add kurt_internal/web/assets/web.js
+git commit -m "Separate browser application logic into a standalone asset."
+git add ARCHITECTURE.md
+git commit -m "Document the reorganized module and asset structure."
+git add VERSION.txt
+git commit -m "Bump the patch version for the refactor release."
+git add CHANGELOG.md
+git commit -m "Document the internal modularization and packaging changes."
+git add git_commands.txt
+git commit -m "Add per-file commit commands for the refactor."
+git push
