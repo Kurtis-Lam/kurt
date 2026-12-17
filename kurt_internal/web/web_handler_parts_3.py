@@ -555,12 +555,13 @@ class KurtHandlerPart3:
                 if raw:
                     raw = ALT_ACTION_OPENER_RE.sub("\n@@@ ", raw)
                     raw = normalize_file_action_blocks(raw)
-                    noted = notebook.apply_actions(split_thinking(raw)[1])
+                    noted = notebook.apply_actions(chat, split_thinking(raw)[1])
                     if noted:
                         for ok, message in noted:
                             log_step(message, ok, status="Updating notebook…")
                             notebook_changes.append(message)
                         raw = notebook.remove_actions(raw)
+                        self.app.save_chats()
                         if not re.search(r"\w", split_thinking(raw)[1]):
                             raw += "\nHere is what happened in your notebook:"
                 if not raw:
