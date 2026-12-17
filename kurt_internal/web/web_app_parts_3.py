@@ -211,7 +211,7 @@ class KurtWebAppPart3:
                        "Kurt can generate it. Do not claim that you generated an image.")
         prompt += self.time_context_text()
         prompt += self.usage_context_text(chat_id)
-        prompt += notebook.prompt_text()
+        prompt += notebook.prompt_text(chat)
         try:
             snapshot_dir = self.chat_workspace(chat_id) / ".kurt"
             snapshot_dir.mkdir(parents=True, exist_ok=True)
