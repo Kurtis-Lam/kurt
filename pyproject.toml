@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kurt"
-version = "0.7.0"
+dynamic = ["version"]
 description = "Terminal coding assistant with local Ollama and remote model providers"
 readme = "README.md"
 license = "MIT"
@@ -15,5 +15,8 @@ dependencies = ["rich>=13"]
 [project.scripts]
 kurt = "kurt:main"
 
+[tool.setuptools.dynamic]
+version = {file = "VERSION.txt"}
+
 [tool.setuptools]
-py-modules = ["kurt", "providers", "kurt_web", "kurt_sandbox", "kurt_integrations", "kurt_agent", "kurt_docs", "kurt_notebook"]
+py-modules = ["kurt", "providers", "kurt_web", "kurt_sandbox", "kurt_integrations", "kurt_agent", "kurt_docs", "kurt_notebook", "kurt_version"]
