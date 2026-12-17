@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION.txt
+      - CHANGELOG.md
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check VERSION.txt and CHANGELOG.md
+        run: |
+          set -euo pipefail
+
+          version=$(tr -d '[:space:]' < VERSION.txt)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION.txt must contain x.y.z, found '$version'"
+            exit 1
+          fi
+
+          top=$(sed -nE 's/^## \[([0-9]+\.[0-9]+\.[0-9]+)\].*/\1/p' CHANGELOG.md | awk 'NR==1')
+          if [ "$top" != "$version" ]; then
+            echo "::error::VERSION.txt is $version but the top CHANGELOG.md section is '$top'"
+            exit 1
+          fi
+
+          awk -v heading="## [$version]" '
+            /^## / { if (found) exit; if (index($0, heading) == 1) { found = 1; next } }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::The CHANGELOG.md section for $version is empty"
+            exit 1
+          fi
+
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Bump version strings
+        run: |
+          set -euo pipefail
+
+          number='[0-9]+\.[0-9]+\.[0-9]+'
+          bump() {
+            if ! grep -qE "$2" "$1"; then
+              echo "::error::No version string matching $2 in $1"
+              exit 1
+            fi
+            sed -i -E "s#$2#\1$VERSION\2#g" "$1"
+          }
+
+          bump pyproject.toml "^(version = \")$number(\")"
+          bump kurt.py "^(__version__ = \")$number(\")"
+          bump kurt_integrations.py "(\"User-Agent\": \"Kurt/)$number( MCP\")"
+          bump kurt_integrations.py "(\"name\": \"Kurt\", \"version\": \")$number(\")"
+
+          if git diff --quiet; then
+            echo "Version strings already at $VERSION."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump version to $VERSION"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists, nothing to do."
+            exit 0
+          fi
+
+          gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md" --target "$(git rev-parse HEAD)"
