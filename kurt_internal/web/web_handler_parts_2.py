@@ -475,6 +475,9 @@ class KurtHandlerPart2:
         if not chat:
             self._json({"error": "Conversation not found."}, 404)
             return
+        if notebook.is_notebook(chat):
+            self._json({"error": "Notebooks use normal chat, not Agent mode."}, 400)
+            return
         route_info = self.app.resolve_chat_route(str(data.get("route") or ""), None)
         chat["route"] = route_info["route"]
         chat["model"] = route_info["model"]
