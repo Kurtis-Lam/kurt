@@ -116,3 +116,14 @@
 .topbar .notes-btn .nb-count:empty {
    display: none
 }
+
+/* Notebook and chat lists fill the space between the search box and the profile
+   button, which keeps the button pinned to the bottom of the sidebar. */
+.sidebar .side-scroll {
+   display: flex;
+   flex-direction: column;
+   flex: 1;
+   min-height: 0;
+   overflow-x: hidden;
+   overflow-y: auto
+}
