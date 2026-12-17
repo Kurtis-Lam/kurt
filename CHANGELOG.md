@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.1] - 2026-12-17
+
+### Changed
+- Internal modules are named after what they contain, for example `web_handler_chat_turn.py`, instead of numbered parts.
+- The New chat and New notebook buttons are smaller, plain until hovered, and show a clearer highlight on hover.
+
+### Fixed
+- Notebook chats no longer create files, browse folders or run commands; Kurt only takes notes there and answers a plain role description in a sentence or two.
+- Your messages now sit on the right of the chat instead of the left.
+- The notebook button at the top right is centred like the other buttons, with the note count as a badge.
+
 ## [0.8.0] - 2026-12-17
 
 ### Added
