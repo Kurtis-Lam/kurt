@@ -178,6 +178,29 @@ class KurtWebAppPart4:
             self.save_chats()
         return chat
 
+    def create_notebook(self, name, notes=None):
+        name = notebook.clean_name(name)
+        chat = self.create_chat()
+        with self.lock:
+            chat["title"] = name
+            chat["notebook"] = notebook.new_state()
+            if notes:
+                chat["notebook"]["notes"] = list(notes)
+            self.save_chats()
+        return chat
+
+    def migrate_legacy_notebook(self):
+        notes = notebook.legacy_notes()
+        if not notes:
+            return
+        now = time.time()
+        self.chats.append({
+            "id": uuid.uuid4().hex, "title": "Notebook", "model": K.MODEL, "effort": "thinking",
+            "linked_folder": "", "route": self.settings.get("default_route", ""), "pinned": False,
+            "created": now, "updated": now, "messages": [], "notebook": {"notes": notes},
+        })
+        notebook.retire_legacy_file()
+
     def _agent_gate_acquire(self):
         self._agent_saved_keys = list(K.PROVIDER_KEYS)
 
