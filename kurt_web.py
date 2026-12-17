@@ -646,7 +646,8 @@ THINK_TAG_RE = re.compile(r"<(/)?think(?:ing)?>", re.I)
 THINK_RE = re.compile(r"<think(?:ing)?>([\s\S]*?)(?:</think(?:ing)?>|\Z)", re.I)
 ACTION_TAIL_RE = re.compile(ACTION_MARKER_RE + r"\s*(?:WRITE|EDIT|DELETE)\b[\s\S]*\Z", re.I)
 UNSUPPORTED_ACTION_BLOCK_RE = re.compile(
-    r"@\s*@\s*@\s*(?:RUN|SEARCH|SYSTEM_PROMPT|READ|LIST|DELETE|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|NOTE|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|\Z)", re.I
+    r"@\s*@\s*@\s*(?:RUN|SEARCH|SYSTEM_PROMPT|READ|LIST|DELETE|AGENT_RUN|AGENT_READ|AGENT_LIST|AGENT_WRITE|SUBAGENT|EXEC|BASH|SHELL)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|\Z)"
+    r"|^[ \t]*@\s*@\s*@\s*NOTE[ \t]+(?:ADD|UPDATE|DONE|DELETE)\b[\s\S]*?(?:@\s*@\s*@\s*END\b|\Z)", re.I | re.M
 )
 TOOL_CALL_BLOCK_RE = re.compile(
     r"<\|tool_call_(?:start|begin)\|>[\s\S]*?(?:<\|tool_call_end\|>|\Z)"
@@ -666,6 +667,8 @@ NOTEBOOK_NO_TOOLS_INSTRUCTIONS = r"""
 NOTEBOOK CHAT OVERRIDE (this chat is a notebook; it takes priority over every file, terminal and web rule above):
 - A notebook has no file, terminal or web tools. Never emit READ, LIST, WRITE, EDIT, DELETE, RUN or SEARCH blocks here,
   never browse the workspace, ~/.kurt or the system prompt, and never create a file such as deadlines.json or notes.txt.
+  Never write the @@@ marker in a sentence to explain how notes work; only use it to start a real NOTE block.
+  When you have nothing to save yet, just reply in plain text; do not emit any block.
   The only way to remember something in a notebook is a NOTE block, and everything saved is listed above.
 - If the user only describes what you are for (for example "remind me of my deadlines") or greets you, answer in one or
   two plain sentences and ask what they would like to write down. Do not use any block for that.
