@@ -27,6 +27,7 @@ from providers import (
     PROVIDER_SPECS, ProviderClient, ProviderError, default_base_url,
     mask_key, provider_label,
 )
+from kurt_version import __version__
 
 from rich.cells import cell_len
 from rich.console import Console, Group
@@ -45,8 +46,6 @@ class KurtConsole(Console):
         with TERMINAL_LOCK:
             return super().print(*objects, **kwargs)
 
-
-__version__ = "0.7.0"
 
 DEFAULT_MODEL = "hf.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M"
 CONFIG_DIR = Path.home() / ".kurt"
