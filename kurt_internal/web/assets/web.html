@@ -1,211 +1,677 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kurt</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -6 30 28'%3E%3Crect x='-5' y='-6' width='30' height='28' rx='6' fill='%231f1f1f'/%3E%3Cpath fill='%233dd66e' d='M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z'/%3E%3C/svg%3E">
-<script>try{if(localStorage.getItem('kurt-side-collapsed')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
-<script>try{const t=localStorage.getItem('kurt-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<style>__KURT_CSS__</style></head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kurt</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -6 30 28'%3E%3Crect x='-5' y='-6' width='30' height='28' rx='6' fill='%231f1f1f'/%3E%3Cpath fill='%233dd66e' d='M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z'/%3E%3C/svg%3E">
+    <script>try { if (localStorage.getItem('kurt-side-collapsed') === '1') document.documentElement.classList.add('side-collapsed') } catch (e) { }</script>
+    <script>try { const t = localStorage.getItem('kurt-theme'); document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch (e) { document.documentElement.dataset.theme = 'dark' }</script>
+    <style>
+        __KURT_CSS__
+    </style>
+</head>
+
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="kurt-k" viewBox="0 0 20 16"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
-<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
-<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-<symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></symbol>
-<symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-<symbol id="i-agent" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="2.8"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.4 10 6.8 14.8M13.6 10l3.6 4.8"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5z"/></symbol>
-<symbol id="i-slash" viewBox="0 0 24 24"><path d="M8.5 20 15.5 4"/></symbol>
-<symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
-<symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="11" rx="4"/><path d="M12 8V5.5M8 12.5H4.5M16 12.5h3.5M8.5 17 5.5 19M15.5 17l3 2M9 5.5 10.5 7M15 5.5 13.5 7"/></symbol>
-<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-</svg>
-<div class="scrim" id="scrim"></div>
-<div class="app">
-<aside class="sidebar">
-<div class="brand"><span class="logo"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><b>Kurt</b><button class="icon-btn side-toggle" id="sideToggle" type="button" title="Close sidebar" aria-label="Close sidebar"><svg class="ic"><use href="#i-sidebar"/></svg></button></div>
-<button class="nav-btn new" id="newChat"><span class="ico"><svg class="ic"><use href="#i-plus"/></svg></span>New chat</button>
-<button class="nav-btn" id="openNotebook" type="button"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>Notebook<span class="nb-count" id="notebookCount"></span></button>
-<div class="search-box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="chatSearch" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"></div>
-<div class="chat-select-bar" id="chatSelectBar" hidden><label><input id="selectAllChats" type="checkbox"> All</label><span id="selectedChatCount">0 selected</span><button id="deleteSelectedChats" type="button" class="danger" disabled>Delete</button><button id="cancelChatSelect" type="button" class="ghost">Done</button></div>
-<div id="chatList" class="chat-list"></div>
-<div class="side-bottom">
-<button class="profile" id="sidebarSettings" type="button" aria-label="Open settings"><span class="avatar" id="profileAvatar"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><span class="profile-text"><b id="profileName">Kurt</b><small><span class="status-dot"></span>Local workspace</small></span></button>
-</div>
-</aside>
-<div class="stage">
-<header class="topbar">
-<button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open sidebar" title="Open sidebar"><svg class="ic"><use href="#i-sidebar"/></svg></button>
-<div class="titles"><div class="title-line"><div id="chatTitle" class="chat-title">New chat</div><span id="chatPath" class="chat-path" title=""></span></div><div id="chatMeta" class="chat-meta"></div></div>
-<div class="theme-seg" role="group" aria-label="Appearance"><button type="button" data-theme-pref="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-system"/></svg><span>System</span></button><button type="button" data-theme-pref="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button><button type="button" data-theme-pref="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button></div>
-<button class="icon-btn" id="chatFilesBtn" type="button" title="Files in this chat" aria-label="Files in this chat" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-folder"/></svg></button>
-<button class="icon-btn" id="exportChatBtn" title="Download chat history" aria-label="Download chat history"><svg class="ic"><use href="#i-download"/></svg></button>
-</header>
-<div class="chat-files-panel" id="chatFilesPanel" role="dialog" aria-label="Files in this chat" hidden><div class="cf-head"><strong>Files in this chat</strong><button class="icon-btn" id="chatFilesClose" type="button" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="cf-body" id="chatFilesBody"></div></div>
-<div class="download-strip" title="Background model download"><div id="downloadFill" class="download-fill"></div><div id="downloadCaption" class="download-caption"></div></div>
-<main class="main empty" id="main">
-<section class="chat-area" id="chatArea">
-<div id="messages" class="messages"></div>
-<div class="chips" id="chips"></div>
-<button type="button" class="ag-strip" id="agentStrip" aria-label="Open the agent team view"><span class="dots" id="agentStripDots"></span><span class="t" id="agentStripText"></span><span class="go">Open team &rsaquo;</span></button>
-<div class="composer-wrap">
-<button class="to-bottom" id="toBottom" aria-label="Scroll to latest message" title="Scroll to latest"><svg class="ic"><use href="#i-down"/></svg></button>
-<div class="composer">
-<div class="composer-attachments" id="composerAttachments" aria-live="polite" hidden></div>
-<textarea id="prompt" rows="1" placeholder="Message Kurt" aria-label="Message Kurt"></textarea>
-<div class="slash-menu" id="slashMenu" hidden role="listbox" aria-label="MCP tools and skills"></div>
-<div class="compose-bottom">
-<div class="compose-left">
-<button class="icon-btn plus-btn" id="contextBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="Add files, link a folder, or use tools" aria-label="Add files, link a folder, or use tools"><svg class="ic"><use href="#i-plus"/></svg></button>
-<button class="link-folder-btn" id="linkFolderBtn" type="button" title="Linked folder. Click to change or unlink it"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Link folder</span></button>
-<div class="mode-toggle" id="modeToggle" role="group" aria-label="Chat mode"><button type="button" data-mode="normal" class="on" aria-pressed="true" title="Normal: one reply per message"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Normal</button><button type="button" data-mode="agent" aria-pressed="false" title="Agent: a lead and subagents work continuously until stopped"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>Agent</button></div>
-<div class="route-picker" id="routePicker"><button class="route-current" id="routeCurrent" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="route-name">Choose model</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
-</div>
-<div class="compose-right">
-<select id="topModel" hidden aria-label="Selected model route"></select><input id="composerFiles" type="file" multiple hidden>
-<button class="send" id="sendBtn" title="Send message" aria-label="Send message" disabled><svg class="ic"><use href="#i-up"/></svg></button>
-</div>
-</div>
-</div>
-</div>
-<div class="compose-hint" id="composeHint">Kurt can read files your account can access. File changes, deletions and commands ask for approval.</div>
-</section>
-<aside class="agent-dock" id="agentDock" hidden aria-label="Agent team">
-<header class="ad-head">
-<div class="ad-top"><span class="ad-pulse" id="adPulse"></span><div class="ad-titles"><strong>Agent team</strong><span id="adStatus" aria-live="polite">Not running</span></div><button type="button" class="ad-btn danger" id="agentStop" disabled>Stop</button><button type="button" class="ad-btn ad-close" id="adClose">Close</button></div>
-<div class="ad-goal" id="adGoal" hidden title="Click to expand"><b>Request</b><span id="adGoalText"></span></div>
-<div class="ad-progress" id="adProgress" hidden><div class="ad-bar" id="adBar"></div><div class="ad-legend" id="adLegend"></div></div>
-<label class="ad-mode" id="adModeBox"><input type="checkbox" id="adContinuous"><span class="ad-track"></span><span><b>Run continuously</b><small id="adModeHelp"></small></span></label>
-</header>
-<div class="ad-banners" id="adBanners"></div>
-<nav class="ad-tabs" id="adTabs" role="tablist" aria-label="Team details"><button type="button" role="tab" data-tab="team" class="on">Team <span class="n" id="adNAgents">0</span></button><button type="button" role="tab" data-tab="messages">Messages</button><button type="button" role="tab" data-tab="files">Files <span class="n" id="adNFiles">0</span></button><button type="button" role="tab" data-tab="terminal">Terminal</button></nav>
-<div class="ad-body" id="adBody">
-<div class="ad-pane" id="adPaneTeam"><div class="ad-why" id="adWhy" hidden></div><div class="ad-empty" id="adAgentsEmpty"><b>No team running</b><span>In Agent mode the lead handles every request. It can split bigger work into agents that work at the same time, each with its own separate memory.</span></div><div class="ad-roster" id="adRoster"></div></div>
-<div class="ad-pane" id="adPaneMessages" hidden><p class="ad-intro">Agents cannot see each other's work or thinking. They only know what they tell each other, and this is where they do it.</p><div class="ad-toolbar"><div class="ad-chips" id="adChips"></div><label class="ad-check"><input type="checkbox" id="adShowActions"><span>Show actions</span></label></div><div class="ad-feed" id="adFeed"></div><button type="button" class="ad-jump" id="adJump">Jump to latest</button></div>
-<div class="ad-pane" id="adPaneFiles" hidden><div id="adFiles"></div></div>
-<div class="ad-pane" id="adPaneTerminal" hidden><div id="adTerminal"></div></div>
-</div>
-</aside>
-<aside class="artifact-pane" id="artifactPane" aria-label="Selected file preview">
-<div class="artifact-pane-head"><div class="ap-title"><span class="ap-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><div class="ap-titles"><strong id="artifactPaneTitle">File preview</strong><span class="artifact-pane-count" id="artifactCount">Select a file card to preview</span></div></div><div class="ap-actions"><button class="ap-btn" id="artifactPaneCopy" type="button" title="Copy file contents"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><button class="ap-btn icon-only" id="artifactPaneDownload" type="button" title="Download file" aria-label="Download file"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button><button class="icon-btn artifact-pane-close" id="closeArtifactPane" type="button" title="Close file preview" aria-label="Close file preview"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
-<div class="artifact-pane-content" id="artifactPaneContent"></div>
-<div class="artifact-pane-prompt-actions" id="artifactPanePromptActions" hidden><div><strong>System prompt change</strong><span>Review the full replacement above, then approve it to update Kurt.</span></div><button class="primary" id="applySystemPromptProposal" type="button">Apply prompt to Kurt</button></div>
-</aside>
-</main>
-</div></div>
-<div class="modal-backdrop" id="notebookModal"><div class="modal"><div class="modal-head"><h2>Notebook</h2><button class="icon-btn" data-close="notebookModal" aria-label="Close notebook" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="modal-body">
-<p class="inline-note">Tell Kurt something like “I have a quiz tomorrow” and it is saved here. You can also add or change notes yourself.</p>
-<div class="nb-form"><input id="notebookText" type="text" maxlength="500" placeholder="New note" aria-label="Note text"><input id="notebookDue" type="date" aria-label="Due date"><button class="primary" id="notebookSave" type="button">Add</button><button class="ghost" id="notebookCancel" type="button" hidden>Cancel</button></div>
-<div id="notebookList"></div>
-</div></div></div>
-<div class="modal-backdrop" id="settingsModal"><div class="modal settings-modal"><div class="modal-head"><h2>Settings</h2><button class="icon-btn" data-close="settingsModal" aria-label="Close settings" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="modal-body settings-body">
-<nav class="settings-nav" aria-label="Settings sections">
-<button class="settings-nav-btn active" type="button" data-settings-tab="general">General</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="local-models">Local models</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="keys">API keys</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="api-routes">API routes</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="groups">Groups</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="mcp">MCP servers</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="skills">Skills</button>
-<button class="settings-nav-btn" type="button" data-settings-tab="usage">Usage</button>
-</nav>
-<div class="settings-panel-area">
-<section class="settings-panel active" data-settings-panel="general">
-<h3>Profile</h3><div class="profile-edit"><span class="avatar big" id="profilePreview"><svg viewBox="0 0 20 16" aria-hidden="true"><use href="#kurt-k"/></svg></span><div class="profile-fields"><div class="field"><label for="profileNameInput">Your name</label><input id="profileNameInput" maxlength="60" autocomplete="off" placeholder="What should Kurt call you?"></div><div class="row"><input type="file" id="profileAvatarFile" accept="image/*" hidden><button type="button" id="profileAvatarBtn">Upload picture</button><button type="button" class="ghost" id="profileAvatarRemove">Remove picture</button><button type="button" class="primary" id="saveProfile">Save name</button></div></div></div>
-<h3>Appearance</h3><div class="field"><div class="theme-seg" style="justify-self:start" role="group" aria-label="Appearance"><button type="button" data-theme-pref="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-system"/></svg><span>System</span></button><button type="button" data-theme-pref="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button><button type="button" data-theme-pref="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button></div></div>
-<h3>General</h3><div class="inline-note">Each conversation gets a private workspace. Kurt can read any file accessible to your macOS account and can propose changes to any of them. Use Link folder in the composer to make a chosen folder this session’s working root. File changes, deletions, and commands ask for approval unless Always allow is on.</div>
-<div class="always-allow-row"><input type="checkbox" id="shareLocation"><label for="shareLocation"><b>Share date, time and location</b><small>Kurt always knows today's date and your local time from your computer's clock. With this on, it also looks up your public IP address and approximate location so it can answer questions about where you are. Turn this off to stop the lookup.</small></label></div>
-<div class="always-allow-row"><input type="checkbox" id="alwaysAllow"><label for="alwaysAllow"><b>Always allow</b><small>Kurt writes, modifies, and deletes files and runs commands anywhere your account can, without asking each time. Turn this off to be asked again.</small></label></div>
-<div class="settings-grid"><div class="field"><label>Default chat route</label><select id="settingsModel"></select></div><div class="field"><label>Default working environment</label><input value="Private isolated workspace per chat" disabled><div class="inline-note">Link a folder from the bottom of the composer to work directly in that folder. Unlinking returns this chat to its private workspace.</div></div></div>
-<div class="field"><label>System prompt</label><textarea id="systemPrompt" style="min-height:180px"></textarea><div class="inline-note">Edit the prompt here and select Save settings, or ask Kurt to revise it in chat. Kurt can prepare a complete replacement prompt and show an Apply prompt to Kurt review action. Type /system-prompt to inspect the active prompt or /edit-system-prompt to open this editor.</div></div>
-<div class="row"><button class="primary" id="saveSettings">Save settings</button><button id="reloadSettings">Reload from disk</button></div>
-</section>
-<section class="settings-panel" data-settings-panel="local-models">
-<h3>Local models</h3><div class="inline-note">Models installed through Ollama. Removing one uninstalls its downloaded weights.</div>
-<div id="localModelList"></div>
-<div class="model-download-card"><h4>Download a model</h4><p>Choose where the model comes from. For Hugging Face, enter a GGUF repository such as <code>bartowski/Llama-3.2-3B-Instruct-GGUF</code> (add <code>:Q4_K_M</code> to pick a quantization) or paste its URL. For the Ollama library or another registry, enter an ID such as <code>qwen2.5-coder:7b</code>. Downloads run in the background and progress appears at the top of Kurt.</p><div class="field"><label>Source</label><select id="downloadSource" aria-label="Download source"><option value="ollama" selected>Ollama library / registry</option><option value="huggingface">Hugging Face (GGUF)</option></select></div><div class="row"><input id="downloadModel" aria-label="Model ID or URL" placeholder="Model ID, repository or URL"><button id="startDownload" class="primary">Download model</button></div><div class="inline-note" id="localDownloadStatus">No model download started.</div></div>
-</section>
-<section class="settings-panel" data-settings-panel="keys">
-<h3>API keys</h3><div class="inline-note">Add and manage provider API keys. Each key is listed independently; attach keys to models under API routes.</div>
-<div class="settings-grid"><div class="field"><label>Provider</label><select id="keyProvider"></select></div><div class="field"><label>Account label</label><input id="keyLabel" placeholder="Personal account"></div><div class="field"><label>API key</label><input id="keyValue" type="password" autocomplete="off" placeholder="Paste API key (stored locally)"></div></div><button id="addKey" class="primary">Create new key</button>
-<div class="row key-sort-row"><span class="inline-note">Sort keys</span><select id="keySort" aria-label="Sort API keys"><option value="name">Name</option><option value="date">Date added</option></select></div><div id="keysList"></div>
-</section>
-<section class="settings-panel" data-settings-panel="api-routes">
-<h3>API routes</h3><div class="inline-note">Models reached through a provider API. Each route links a model name or ID to the saved keys it may use.</div>
-<div class="row"><button id="showApiModelForm" class="primary" type="button">Add model</button></div>
-<div class="model-download-card" id="apiModelCard" hidden><h4 id="apiModelFormTitle">Add model</h4><p>Select the keys this model may use, then enter the model name or ID exactly as the provider lists it. Keys must belong to one provider.</p>
-<div class="field"><label>Keys</label><div id="apiModelKeys" class="key-checks"></div></div>
-<div class="settings-grid"><div class="field"><label>Model name / ID</label><input id="apiModelId" aria-label="API model name or ID" placeholder="Exact model ID from the provider"></div><div class="field"><label>Display name (optional)</label><input id="apiModelLabel" placeholder="e.g. My free model"></div></div>
-<div class="row"><button id="addApiModel" class="primary" type="button">Save model</button><button id="cancelApiModel" type="button">Cancel</button></div></div>
-<div id="apiModelList"></div>
-</section>
-<section class="settings-panel" data-settings-panel="groups">
-<h3>Groups</h3><div class="inline-note">Add local models or API models. The first is the priority; the rest are fallbacks used in order (2, 3, 4…) only when a request fails before a response is produced. Drag entries by their handle or use the arrows to change the order.</div>
-<div class="field"><label>Group name</label><input id="failoverGroupName" placeholder="e.g. Reliable, Coding fallback"></div>
-<div id="failoverMembers"></div>
-<div class="row"><button id="addFailoverMember" type="button">Add model</button><button id="saveFailoverGroup" class="primary" type="button">Create group</button><button id="cancelFailoverGroup" type="button" hidden>Cancel edit</button></div>
-<div class="section"><h3>Saved groups</h3><div class="inline-note">Drag a saved entry to change its priority, or press Edit to rearrange and add models.</div><div id="apiGroupsList"></div></div>
-</section>
-<section class="settings-panel" data-settings-panel="mcp">
-<h3>MCP servers</h3>
-<div class="inline-note">Connect local stdio processes or remote Streamable HTTP servers. Kurt discovers their tools and exposes each one in the composer’s <code>/</code> picker. Local commands run as your current OS account. Remote servers can use API keys in custom headers; OAuth is not supported yet. Only connect servers you trust. Credentials are saved locally in your Kurt settings and are never returned to the browser after saving.</div>
-<div class="mcp-form">
-<h4 id="mcpFormTitle">Connect an MCP server</h4>
-<input id="mcpServerId" type="hidden" value="">
-<div class="settings-grid">
-<div class="field"><label>Display name</label><input id="mcpServerName" placeholder="ComfyUI" maxlength="60"></div>
-<div class="field"><label>Connection type</label><select id="mcpServerTransport"><option value="stdio">Local stdio</option><option value="streamable-http">Remote Streamable HTTP</option></select></div>
-</div>
-<div class="field" id="mcpCommandField"><label>Executable command</label><input id="mcpServerCommand" placeholder="comfy-mcp, uvx, npx or python" autocomplete="off"></div>
-<div class="field" id="mcpUrlField" hidden><label>Remote MCP URL</label><input id="mcpServerUrl" placeholder="https://cloud.comfy.org/mcp" autocomplete="url"></div>
-<div class="field" id="mcpArgsField"><label>Arguments (JSON array)</label><textarea id="mcpServerArgs" placeholder='["--stdio"]'></textarea><div class="inline-note">Do not enter a shell command string. Set one executable here and pass each argument as a separate JSON string.</div></div>
-<div class="field" id="mcpEnvField"><label>Environment variables (JSON object)</label><textarea id="mcpServerEnv" placeholder='{"COMFY_BIN":"/path/to/comfy"}'></textarea><div class="inline-note">Used by local stdio servers. Leave blank when editing to preserve saved values. Values are saved locally and only variable names are displayed.</div></div>
-<div class="field" id="mcpHeadersField" hidden><label>HTTP headers (JSON object)</label><textarea id="mcpServerHeaders" placeholder='{"X-API-Key":"paste-api-key-here"}'></textarea><div class="inline-note">Used by remote servers that accept API-key headers, such as Comfy Cloud. Leave blank when editing to preserve saved headers.</div></div>
-<div class="row"><button id="connectMcpServer" class="primary" type="button">Save and connect</button><button id="cancelMcpEdit" type="button" hidden>Cancel edit</button></div>
-</div>
-<div id="mcpServerList"></div>
-</section>
-<section class="settings-panel" data-settings-panel="usage">
-<h3>Token usage</h3>
-<div class="inline-note">Tokens used by chat responses in this Kurt instance. Counts come from the provider when it reports them; otherwise they are estimated from text length (about 4 characters per token) and marked with “~”. Open this view any time by typing <code>/usage</code> in the composer.</div>
-<div id="usageSummary"></div>
-<div class="row"><button id="refreshUsage" type="button">Refresh</button><button id="resetUsage" type="button" class="danger">Reset statistics</button></div>
-</section>
-<section class="settings-panel" data-settings-panel="skills">
-<h3>Skills</h3>
-<div class="inline-note">Skills are reusable instruction packs. Type <code>/</code> in the composer and choose a skill to apply it to one request. Custom skills are saved as local <code>SKILL.md</code> files under your Kurt configuration folder.</div>
-<div id="skillsList"></div>
-<div class="mcp-form">
-<h4 id="skillFormTitle">Create a skill</h4>
-<input id="skillId" type="hidden" value="">
-<div class="settings-grid"><div class="field"><label>Name</label><input id="skillName" placeholder="Code reviewer" maxlength="80"></div><div class="field"><label>Description</label><input id="skillDescription" placeholder="Review a diff for bugs and style" maxlength="200"></div></div>
-<div class="field"><label>Instructions</label><textarea class="skill-instructions" id="skillInstructions" placeholder="Write the reusable instructions Kurt should follow…"></textarea></div>
-<div class="row"><button id="saveSkill" class="primary" type="button">Save skill</button><button id="cancelSkillEdit" type="button" hidden>Cancel</button></div>
-</div>
-</section>
-</div></div></div></div>
-<div class="modal-backdrop" id="filesModal"><div class="modal"><div class="modal-head"><h2>Add files</h2><button class="icon-btn" data-close="filesModal" aria-label="Close" title="Close"><svg class="ic"><use href="#i-close"/></svg></button></div><div class="modal-body"><p style="color:var(--muted);margin-top:0">Choose individual files or an entire folder from Finder or File Explorer. Attachments are copied into this chat and do not change their originals. In the local file browser below, use Delete to permanently remove one regular file after a separate confirmation. ZIP files are uploaded as-is and are not unpacked. Only a folder selection is packaged internally and unpacked. Large pasted text is attached as a .txt file.</p><div class="file-source"><h3>From this computer</h3><div class="file-actions"><button id="chooseLocalFiles" class="primary">Choose files</button><button id="chooseLocalFolder">Choose folder</button><input id="localFiles" type="file" multiple hidden><input id="localFolder" type="file" webkitdirectory directory multiple hidden></div><div class="upload-list" id="uploadList" aria-live="polite">No files selected.</div></div><div class="file-source"><h3>From the configured project</h3><div class="row"><input id="fileFolder" value="" placeholder="Project folder path"><button id="refreshFiles">Open</button><button id="selectCurrentFolder">Add this folder</button></div><div class="file-picker" id="filePicker"></div></div><div class="row" style="margin-top:12px"><button class="primary" id="attachFiles">Add to chat workspace</button></div></div></div></div>
-<div class="toast" id="toast"></div>
-<div class="pop route-flyout" id="routeFlyout" hidden aria-label="Choose a model"></div>
-<div class="pop plus-menu" id="plusMenu" hidden role="menu" aria-label="Add to chat"><button type="button" class="menu-item" role="menuitem" data-act="files"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Add files or photos</button><button type="button" class="menu-item" role="menuitem" data-act="folder"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span id="plusFolderLabel">Link a folder</span></button><button type="button" class="menu-item" role="menuitem" data-act="tools"><svg class="ic" aria-hidden="true"><use href="#i-slash"/></svg>Tools and skills<small>/</small></button></div>
-<div class="chat-context-menu" id="chatContextMenu" role="menu"></div>
-<div class="dialog-backdrop" id="appDialogBackdrop"><form class="app-dialog" id="appDialogForm"><h2 id="appDialogTitle"></h2><p class="dialog-message" id="appDialogMessage"></p><div class="dialog-fields" id="appDialogFields"></div><div class="dialog-actions"><button type="button" id="appDialogCancel">Cancel</button><button type="submit" class="primary" id="appDialogConfirm">Save</button></div></form></div>
-<script>
-__KURT_JS__</script></body></html>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="kurt-k" viewBox="0 0 20 16">
+            <path fill="currentColor" shape-rendering="crispEdges"
+                d="M0 0h6v4h-6zM14 0h6v2h-6zM11 2h6v2h-6zM0 4h1v12h-1zM2 4h2v12h-2zM5 4h1v12h-1zM8 4h6v2h-6zM6 6h5v4h-5zM1 8h1v8h-1zM4 8h1v8h-1zM8 10h6v2h-6zM11 12h6v2h-6zM14 14h6v2h-6z" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12l7 7 7-7" />
+        </symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24">
+            <rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="8" cy="17" r="2" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+            <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m20 20-4-4" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </symbol>
+        <symbol id="i-sidebar" viewBox="0 0 24 24">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+            <path d="M9.5 4.5v15" />
+        </symbol>
+        <symbol id="i-system" viewBox="0 0 24 24">
+            <rect x="3" y="4.5" width="18" height="12" rx="2" />
+            <path d="M8.5 20h7M12 16.5V20" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+        </symbol>
+        <symbol id="i-agent" viewBox="0 0 24 24">
+            <circle cx="12" cy="7.5" r="2.8" />
+            <circle cx="5.5" cy="17" r="2.5" />
+            <circle cx="18.5" cy="17" r="2.5" />
+            <path d="M10.4 10 6.8 14.8M13.6 10l3.6 4.8" />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+            <path
+                d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5z" />
+        </symbol>
+        <symbol id="i-slash" viewBox="0 0 24 24">
+            <path d="M8.5 20 15.5 4" />
+        </symbol>
+        <symbol id="i-clip" viewBox="0 0 24 24">
+            <path d="m20 11.5-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+            <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+        </symbol>
+        <symbol id="i-bug" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="8" height="11" rx="4" />
+            <path d="M12 8V5.5M8 12.5H4.5M16 12.5h3.5M8.5 17 5.5 19M15.5 17l3 2M9 5.5 10.5 7M15 5.5 13.5 7" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+            <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" />
+            <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+    </svg>
+    <div class="scrim" id="scrim"></div>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand"><span class="logo"><svg viewBox="0 0 20 16" aria-hidden="true">
+                        <use href="#kurt-k" />
+                    </svg></span><b>Kurt</b><button class="icon-btn side-toggle" id="sideToggle" type="button"
+                    title="Close sidebar" aria-label="Close sidebar"><svg class="ic">
+                        <use href="#i-sidebar" />
+                    </svg></button></div>
+            <button class="nav-btn new" id="newChat"><span class="ico"><svg class="ic">
+                        <use href="#i-plus" />
+                    </svg></span>New chat</button>
+            <button class="nav-btn" id="newNotebook" type="button"><span class="ico"><svg class="ic" aria-hidden="true">
+                        <use href="#i-book" />
+                    </svg></span>New notebook</button>
+            <div class="search-box"><svg class="ic" aria-hidden="true">
+                    <use href="#i-search" />
+                </svg><input id="chatSearch" type="search" placeholder="Search chats" aria-label="Search chats"
+                    autocomplete="off"></div>
+            <div class="chat-select-bar" id="chatSelectBar" hidden><label><input id="selectAllChats" type="checkbox">
+                    All</label><span id="selectedChatCount">0 selected</span><button id="deleteSelectedChats"
+                    type="button" class="danger" disabled>Delete</button><button id="cancelChatSelect" type="button"
+                    class="ghost">Done</button></div>
+            <div class="side-scroll">
+                <div id="notebookSidebar" class="notebook-sidebar" hidden></div>
+                <div id="chatList" class="chat-list"></div>
+            </div>
+            <div class="side-bottom">
+                <button class="profile" id="sidebarSettings" type="button" aria-label="Open settings"><span
+                        class="avatar" id="profileAvatar"><svg viewBox="0 0 20 16" aria-hidden="true">
+                            <use href="#kurt-k" />
+                        </svg></span><span class="profile-text"><b id="profileName">Kurt</b><small><span
+                                class="status-dot"></span>Local workspace</small></span></button>
+            </div>
+        </aside>
+        <div class="stage">
+            <header class="topbar">
+                <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open sidebar"
+                    title="Open sidebar"><svg class="ic">
+                        <use href="#i-sidebar" />
+                    </svg></button>
+                <div class="titles">
+                    <div class="title-line">
+                        <div id="chatTitle" class="chat-title">New chat</div><span id="chatPath" class="chat-path"
+                            title=""></span>
+                    </div>
+                    <div id="chatMeta" class="chat-meta"></div>
+                </div>
+                <div class="theme-seg" role="group" aria-label="Appearance"><button type="button"
+                        data-theme-pref="system" title="System theme" aria-label="System theme"
+                        aria-pressed="false"><svg class="ic" aria-hidden="true">
+                            <use href="#i-system" />
+                        </svg><span>System</span></button><button type="button" data-theme-pref="light"
+                        title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic"
+                            aria-hidden="true">
+                            <use href="#i-sun" />
+                        </svg><span>Light</span></button><button type="button" data-theme-pref="dark" title="Dark theme"
+                        aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true">
+                            <use href="#i-moon" />
+                        </svg><span>Dark</span></button></div>
+                <button class="icon-btn notes-btn" id="notesBtn" type="button" title="Notes in this notebook"
+                    aria-label="Notes in this notebook" hidden><svg class="ic">
+                        <use href="#i-book" />
+                    </svg><span class="nb-count" id="notebookCount"></span></button>
+                <button class="icon-btn" id="chatFilesBtn" type="button" title="Files in this chat"
+                    aria-label="Files in this chat" aria-haspopup="true" aria-expanded="false"><svg class="ic">
+                        <use href="#i-folder" />
+                    </svg></button>
+                <button class="icon-btn" id="exportChatBtn" title="Download chat history"
+                    aria-label="Download chat history"><svg class="ic">
+                        <use href="#i-download" />
+                    </svg></button>
+            </header>
+            <div class="chat-files-panel" id="chatFilesPanel" role="dialog" aria-label="Files in this chat" hidden>
+                <div class="cf-head"><strong>Files in this chat</strong><button class="icon-btn" id="chatFilesClose"
+                        type="button" aria-label="Close"><svg class="ic">
+                            <use href="#i-close" />
+                        </svg></button></div>
+                <div class="cf-body" id="chatFilesBody"></div>
+            </div>
+            <div class="download-strip" title="Background model download">
+                <div id="downloadFill" class="download-fill"></div>
+                <div id="downloadCaption" class="download-caption"></div>
+            </div>
+            <main class="main empty" id="main">
+                <section class="chat-area" id="chatArea">
+                    <div id="messages" class="messages"></div>
+                    <div class="chips" id="chips"></div>
+                    <button type="button" class="ag-strip" id="agentStrip" aria-label="Open the agent team view"><span
+                            class="dots" id="agentStripDots"></span><span class="t" id="agentStripText"></span><span
+                            class="go">Open team &rsaquo;</span></button>
+                    <div class="composer-wrap">
+                        <button class="to-bottom" id="toBottom" aria-label="Scroll to latest message"
+                            title="Scroll to latest"><svg class="ic">
+                                <use href="#i-down" />
+                            </svg></button>
+                        <div class="composer">
+                            <div class="composer-attachments" id="composerAttachments" aria-live="polite" hidden></div>
+                            <textarea id="prompt" rows="1" placeholder="Message Kurt"
+                                aria-label="Message Kurt"></textarea>
+                            <div class="slash-menu" id="slashMenu" hidden role="listbox"
+                                aria-label="MCP tools and skills"></div>
+                            <div class="compose-bottom">
+                                <div class="compose-left">
+                                    <button class="icon-btn plus-btn" id="contextBtn" type="button" aria-haspopup="menu"
+                                        aria-expanded="false" title="Add files, link a folder, or use tools"
+                                        aria-label="Add files, link a folder, or use tools"><svg class="ic">
+                                            <use href="#i-plus" />
+                                        </svg></button>
+                                    <button class="link-folder-btn" id="linkFolderBtn" type="button"
+                                        title="Linked folder. Click to change or unlink it"><svg class="ic"
+                                            aria-hidden="true">
+                                            <use href="#i-folder" />
+                                        </svg><span>Link folder</span></button>
+                                    <div class="mode-toggle" id="modeToggle" role="group" aria-label="Chat mode"><button
+                                            type="button" data-mode="normal" class="on" aria-pressed="true"
+                                            title="Normal: one reply per message"><svg class="ic" aria-hidden="true">
+                                                <use href="#i-chat" />
+                                            </svg>Normal</button><button type="button" data-mode="agent"
+                                            aria-pressed="false"
+                                            title="Agent: a lead and subagents work continuously until stopped"><svg
+                                                class="ic" aria-hidden="true">
+                                                <use href="#i-agent" />
+                                            </svg>Agent</button></div>
+                                    <div class="route-picker" id="routePicker"><button class="route-current"
+                                            id="routeCurrent" type="button" aria-haspopup="listbox"
+                                            aria-expanded="false"><span class="route-name">Choose model</span><svg
+                                                class="ic" aria-hidden="true">
+                                                <use href="#i-chev" />
+                                            </svg></button></div>
+                                </div>
+                                <div class="compose-right">
+                                    <select id="topModel" hidden aria-label="Selected model route"></select><input
+                                        id="composerFiles" type="file" multiple hidden>
+                                    <button class="send" id="sendBtn" title="Send message" aria-label="Send message"
+                                        disabled><svg class="ic">
+                                            <use href="#i-up" />
+                                        </svg></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compose-hint" id="composeHint">Kurt can read files your account can access. File
+                        changes, deletions and commands ask for approval.</div>
+                </section>
+                <aside class="agent-dock" id="agentDock" hidden aria-label="Agent team">
+                    <header class="ad-head">
+                        <div class="ad-top"><span class="ad-pulse" id="adPulse"></span>
+                            <div class="ad-titles"><strong>Agent team</strong><span id="adStatus" aria-live="polite">Not
+                                    running</span></div><button type="button" class="ad-btn danger" id="agentStop"
+                                disabled>Stop</button><button type="button" class="ad-btn ad-close"
+                                id="adClose">Close</button>
+                        </div>
+                        <div class="ad-goal" id="adGoal" hidden title="Click to expand"><b>Request</b><span
+                                id="adGoalText"></span></div>
+                        <div class="ad-progress" id="adProgress" hidden>
+                            <div class="ad-bar" id="adBar"></div>
+                            <div class="ad-legend" id="adLegend"></div>
+                        </div>
+                        <label class="ad-mode" id="adModeBox"><input type="checkbox" id="adContinuous"><span
+                                class="ad-track"></span><span><b>Run continuously</b><small
+                                    id="adModeHelp"></small></span></label>
+                    </header>
+                    <div class="ad-banners" id="adBanners"></div>
+                    <nav class="ad-tabs" id="adTabs" role="tablist" aria-label="Team details"><button type="button"
+                            role="tab" data-tab="team" class="on">Team <span class="n"
+                                id="adNAgents">0</span></button><button type="button" role="tab"
+                            data-tab="messages">Messages</button><button type="button" role="tab" data-tab="files">Files
+                            <span class="n" id="adNFiles">0</span></button><button type="button" role="tab"
+                            data-tab="terminal">Terminal</button></nav>
+                    <div class="ad-body" id="adBody">
+                        <div class="ad-pane" id="adPaneTeam">
+                            <div class="ad-why" id="adWhy" hidden></div>
+                            <div class="ad-empty" id="adAgentsEmpty"><b>No team running</b><span>In Agent mode the lead
+                                    handles every request. It can split bigger work into agents that work at the same
+                                    time, each with its own separate memory.</span></div>
+                            <div class="ad-roster" id="adRoster"></div>
+                        </div>
+                        <div class="ad-pane" id="adPaneMessages" hidden>
+                            <p class="ad-intro">Agents cannot see each other's work or thinking. They only know what
+                                they tell each other, and this is where they do it.</p>
+                            <div class="ad-toolbar">
+                                <div class="ad-chips" id="adChips"></div><label class="ad-check"><input type="checkbox"
+                                        id="adShowActions"><span>Show actions</span></label>
+                            </div>
+                            <div class="ad-feed" id="adFeed"></div><button type="button" class="ad-jump"
+                                id="adJump">Jump to latest</button>
+                        </div>
+                        <div class="ad-pane" id="adPaneFiles" hidden>
+                            <div id="adFiles"></div>
+                        </div>
+                        <div class="ad-pane" id="adPaneTerminal" hidden>
+                            <div id="adTerminal"></div>
+                        </div>
+                    </div>
+                </aside>
+                <aside class="artifact-pane" id="artifactPane" aria-label="Selected file preview">
+                    <div class="artifact-pane-head">
+                        <div class="ap-title"><span class="ap-icon"><svg class="ic" aria-hidden="true">
+                                    <use href="#i-file" />
+                                </svg></span>
+                            <div class="ap-titles"><strong id="artifactPaneTitle">File preview</strong><span
+                                    class="artifact-pane-count" id="artifactCount">Select a file card to preview</span>
+                            </div>
+                        </div>
+                        <div class="ap-actions"><button class="ap-btn" id="artifactPaneCopy" type="button"
+                                title="Copy file contents"><svg class="ic" aria-hidden="true">
+                                    <use href="#i-copy" />
+                                </svg><span>Copy</span></button><button class="ap-btn icon-only"
+                                id="artifactPaneDownload" type="button" title="Download file"
+                                aria-label="Download file"><svg class="ic" aria-hidden="true">
+                                    <use href="#i-download" />
+                                </svg></button><button class="icon-btn artifact-pane-close" id="closeArtifactPane"
+                                type="button" title="Close file preview" aria-label="Close file preview"><svg class="ic"
+                                    aria-hidden="true">
+                                    <use href="#i-close" />
+                                </svg></button></div>
+                    </div>
+                    <div class="artifact-pane-content" id="artifactPaneContent"></div>
+                    <div class="artifact-pane-prompt-actions" id="artifactPanePromptActions" hidden>
+                        <div><strong>System prompt change</strong><span>Review the full replacement above, then approve
+                                it to update Kurt.</span></div><button class="primary" id="applySystemPromptProposal"
+                            type="button">Apply prompt to Kurt</button>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="notebookModal">
+        <div class="modal">
+            <div class="modal-head">
+                <h2 id="notebookModalTitle">Notebook</h2><button class="icon-btn" data-close="notebookModal"
+                    aria-label="Close notes" title="Close"><svg class="ic">
+                        <use href="#i-close" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <p class="inline-note">Message Kurt in this chat to jot things down, change them or forget them. Ask
+                    about anything in the notebook at any time.</p>
+                <div id="notebookList"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="settingsModal">
+        <div class="modal settings-modal">
+            <div class="modal-head">
+                <h2>Settings</h2><button class="icon-btn" data-close="settingsModal" aria-label="Close settings"
+                    title="Close"><svg class="ic">
+                        <use href="#i-close" />
+                    </svg></button>
+            </div>
+            <div class="modal-body settings-body">
+                <nav class="settings-nav" aria-label="Settings sections">
+                    <button class="settings-nav-btn active" type="button" data-settings-tab="general">General</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="local-models">Local
+                        models</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="keys">API keys</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="api-routes">API routes</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="groups">Groups</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="mcp">MCP servers</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="skills">Skills</button>
+                    <button class="settings-nav-btn" type="button" data-settings-tab="usage">Usage</button>
+                </nav>
+                <div class="settings-panel-area">
+                    <section class="settings-panel active" data-settings-panel="general">
+                        <h3>Profile</h3>
+                        <div class="profile-edit"><span class="avatar big" id="profilePreview"><svg viewBox="0 0 20 16"
+                                    aria-hidden="true">
+                                    <use href="#kurt-k" />
+                                </svg></span>
+                            <div class="profile-fields">
+                                <div class="field"><label for="profileNameInput">Your name</label><input
+                                        id="profileNameInput" maxlength="60" autocomplete="off"
+                                        placeholder="What should Kurt call you?"></div>
+                                <div class="row"><input type="file" id="profileAvatarFile" accept="image/*"
+                                        hidden><button type="button" id="profileAvatarBtn">Upload
+                                        picture</button><button type="button" class="ghost"
+                                        id="profileAvatarRemove">Remove picture</button><button type="button"
+                                        class="primary" id="saveProfile">Save name</button></div>
+                            </div>
+                        </div>
+                        <h3>Appearance</h3>
+                        <div class="field">
+                            <div class="theme-seg" style="justify-self:start" role="group" aria-label="Appearance">
+                                <button type="button" data-theme-pref="system" title="System theme"
+                                    aria-label="System theme" aria-pressed="false"><svg class="ic" aria-hidden="true">
+                                        <use href="#i-system" />
+                                    </svg><span>System</span></button><button type="button" data-theme-pref="light"
+                                    title="Light theme" aria-label="Light theme" aria-pressed="false"><svg class="ic"
+                                        aria-hidden="true">
+                                        <use href="#i-sun" />
+                                    </svg><span>Light</span></button><button type="button" data-theme-pref="dark"
+                                    title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic"
+                                        aria-hidden="true">
+                                        <use href="#i-moon" />
+                                    </svg><span>Dark</span></button></div>
+                        </div>
+                        <h3>General</h3>
+                        <div class="inline-note">Each conversation gets a private workspace. Kurt can read any file
+                            accessible to your macOS account and can propose changes to any of them. Use Link folder in
+                            the composer to make a chosen folder this session’s working root. File changes, deletions,
+                            and commands ask for approval unless Always allow is on.</div>
+                        <div class="always-allow-row"><input type="checkbox" id="shareLocation"><label
+                                for="shareLocation"><b>Share date, time and location</b><small>Kurt always knows today's
+                                    date and your local time from your computer's clock. With this on, it also looks up
+                                    your public IP address and approximate location so it can answer questions about
+                                    where you are. Turn this off to stop the lookup.</small></label></div>
+                        <div class="always-allow-row"><input type="checkbox" id="alwaysAllow"><label
+                                for="alwaysAllow"><b>Always allow</b><small>Kurt writes, modifies, and deletes files and
+                                    runs commands anywhere your account can, without asking each time. Turn this off to
+                                    be asked again.</small></label></div>
+                        <div class="settings-grid">
+                            <div class="field"><label>Default chat route</label><select id="settingsModel"></select>
+                            </div>
+                            <div class="field"><label>Default working environment</label><input
+                                    value="Private isolated workspace per chat" disabled>
+                                <div class="inline-note">Link a folder from the bottom of the composer to work directly
+                                    in that folder. Unlinking returns this chat to its private workspace.</div>
+                            </div>
+                        </div>
+                        <div class="field"><label>System prompt</label><textarea id="systemPrompt"
+                                style="min-height:180px"></textarea>
+                            <div class="inline-note">Edit the prompt here and select Save settings, or ask Kurt to
+                                revise it in chat. Kurt can prepare a complete replacement prompt and show an Apply
+                                prompt to Kurt review action. Type /system-prompt to inspect the active prompt or
+                                /edit-system-prompt to open this editor.</div>
+                        </div>
+                        <div class="row"><button class="primary" id="saveSettings">Save settings</button><button
+                                id="reloadSettings">Reload from disk</button></div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="local-models">
+                        <h3>Local models</h3>
+                        <div class="inline-note">Models installed through Ollama. Removing one uninstalls its downloaded
+                            weights.</div>
+                        <div id="localModelList"></div>
+                        <div class="model-download-card">
+                            <h4>Download a model</h4>
+                            <p>Choose where the model comes from. For Hugging Face, enter a GGUF repository such as
+                                <code>bartowski/Llama-3.2-3B-Instruct-GGUF</code> (add <code>:Q4_K_M</code> to pick a
+                                quantization) or paste its URL. For the Ollama library or another registry, enter an ID
+                                such as <code>qwen2.5-coder:7b</code>. Downloads run in the background and progress
+                                appears at the top of Kurt.</p>
+                            <div class="field"><label>Source</label><select id="downloadSource"
+                                    aria-label="Download source">
+                                    <option value="ollama" selected>Ollama library / registry</option>
+                                    <option value="huggingface">Hugging Face (GGUF)</option>
+                                </select></div>
+                            <div class="row"><input id="downloadModel" aria-label="Model ID or URL"
+                                    placeholder="Model ID, repository or URL"><button id="startDownload"
+                                    class="primary">Download model</button></div>
+                            <div class="inline-note" id="localDownloadStatus">No model download started.</div>
+                        </div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="keys">
+                        <h3>API keys</h3>
+                        <div class="inline-note">Add and manage provider API keys. Each key is listed independently;
+                            attach keys to models under API routes.</div>
+                        <div class="settings-grid">
+                            <div class="field"><label>Provider</label><select id="keyProvider"></select></div>
+                            <div class="field"><label>Account label</label><input id="keyLabel"
+                                    placeholder="Personal account"></div>
+                            <div class="field"><label>API key</label><input id="keyValue" type="password"
+                                    autocomplete="off" placeholder="Paste API key (stored locally)"></div>
+                        </div><button id="addKey" class="primary">Create new key</button>
+                        <div class="row key-sort-row"><span class="inline-note">Sort keys</span><select id="keySort"
+                                aria-label="Sort API keys">
+                                <option value="name">Name</option>
+                                <option value="date">Date added</option>
+                            </select></div>
+                        <div id="keysList"></div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="api-routes">
+                        <h3>API routes</h3>
+                        <div class="inline-note">Models reached through a provider API. Each route links a model name or
+                            ID to the saved keys it may use.</div>
+                        <div class="row"><button id="showApiModelForm" class="primary" type="button">Add model</button>
+                        </div>
+                        <div class="model-download-card" id="apiModelCard" hidden>
+                            <h4 id="apiModelFormTitle">Add model</h4>
+                            <p>Select the keys this model may use, then enter the model name or ID exactly as the
+                                provider lists it. Keys must belong to one provider.</p>
+                            <div class="field"><label>Keys</label>
+                                <div id="apiModelKeys" class="key-checks"></div>
+                            </div>
+                            <div class="settings-grid">
+                                <div class="field"><label>Model name / ID</label><input id="apiModelId"
+                                        aria-label="API model name or ID"
+                                        placeholder="Exact model ID from the provider"></div>
+                                <div class="field"><label>Display name (optional)</label><input id="apiModelLabel"
+                                        placeholder="e.g. My free model"></div>
+                            </div>
+                            <div class="row"><button id="addApiModel" class="primary" type="button">Save
+                                    model</button><button id="cancelApiModel" type="button">Cancel</button></div>
+                        </div>
+                        <div id="apiModelList"></div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="groups">
+                        <h3>Groups</h3>
+                        <div class="inline-note">Add local models or API models. The first is the priority; the rest are
+                            fallbacks used in order (2, 3, 4…) only when a request fails before a response is produced.
+                            Drag entries by their handle or use the arrows to change the order.</div>
+                        <div class="field"><label>Group name</label><input id="failoverGroupName"
+                                placeholder="e.g. Reliable, Coding fallback"></div>
+                        <div id="failoverMembers"></div>
+                        <div class="row"><button id="addFailoverMember" type="button">Add model</button><button
+                                id="saveFailoverGroup" class="primary" type="button">Create group</button><button
+                                id="cancelFailoverGroup" type="button" hidden>Cancel edit</button></div>
+                        <div class="section">
+                            <h3>Saved groups</h3>
+                            <div class="inline-note">Drag a saved entry to change its priority, or press Edit to
+                                rearrange and add models.</div>
+                            <div id="apiGroupsList"></div>
+                        </div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="mcp">
+                        <h3>MCP servers</h3>
+                        <div class="inline-note">Connect local stdio processes or remote Streamable HTTP servers. Kurt
+                            discovers their tools and exposes each one in the composer’s <code>/</code> picker. Local
+                            commands run as your current OS account. Remote servers can use API keys in custom headers;
+                            OAuth is not supported yet. Only connect servers you trust. Credentials are saved locally in
+                            your Kurt settings and are never returned to the browser after saving.</div>
+                        <div class="mcp-form">
+                            <h4 id="mcpFormTitle">Connect an MCP server</h4>
+                            <input id="mcpServerId" type="hidden" value="">
+                            <div class="settings-grid">
+                                <div class="field"><label>Display name</label><input id="mcpServerName"
+                                        placeholder="ComfyUI" maxlength="60"></div>
+                                <div class="field"><label>Connection type</label><select id="mcpServerTransport">
+                                        <option value="stdio">Local stdio</option>
+                                        <option value="streamable-http">Remote Streamable HTTP</option>
+                                    </select></div>
+                            </div>
+                            <div class="field" id="mcpCommandField"><label>Executable command</label><input
+                                    id="mcpServerCommand" placeholder="comfy-mcp, uvx, npx or python"
+                                    autocomplete="off"></div>
+                            <div class="field" id="mcpUrlField" hidden><label>Remote MCP URL</label><input
+                                    id="mcpServerUrl" placeholder="https://cloud.comfy.org/mcp" autocomplete="url">
+                            </div>
+                            <div class="field" id="mcpArgsField"><label>Arguments (JSON array)</label><textarea
+                                    id="mcpServerArgs" placeholder='["--stdio"]'></textarea>
+                                <div class="inline-note">Do not enter a shell command string. Set one executable here
+                                    and pass each argument as a separate JSON string.</div>
+                            </div>
+                            <div class="field" id="mcpEnvField"><label>Environment variables (JSON
+                                    object)</label><textarea id="mcpServerEnv"
+                                    placeholder='{"COMFY_BIN":"/path/to/comfy"}'></textarea>
+                                <div class="inline-note">Used by local stdio servers. Leave blank when editing to
+                                    preserve saved values. Values are saved locally and only variable names are
+                                    displayed.</div>
+                            </div>
+                            <div class="field" id="mcpHeadersField" hidden><label>HTTP headers (JSON
+                                    object)</label><textarea id="mcpServerHeaders"
+                                    placeholder='{"X-API-Key":"paste-api-key-here"}'></textarea>
+                                <div class="inline-note">Used by remote servers that accept API-key headers, such as
+                                    Comfy Cloud. Leave blank when editing to preserve saved headers.</div>
+                            </div>
+                            <div class="row"><button id="connectMcpServer" class="primary" type="button">Save and
+                                    connect</button><button id="cancelMcpEdit" type="button" hidden>Cancel edit</button>
+                            </div>
+                        </div>
+                        <div id="mcpServerList"></div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="usage">
+                        <h3>Token usage</h3>
+                        <div class="inline-note">Tokens used by chat responses in this Kurt instance. Counts come from
+                            the provider when it reports them; otherwise they are estimated from text length (about 4
+                            characters per token) and marked with “~”. Open this view any time by typing
+                            <code>/usage</code> in the composer.</div>
+                        <div id="usageSummary"></div>
+                        <div class="row"><button id="refreshUsage" type="button">Refresh</button><button id="resetUsage"
+                                type="button" class="danger">Reset statistics</button></div>
+                    </section>
+                    <section class="settings-panel" data-settings-panel="skills">
+                        <h3>Skills</h3>
+                        <div class="inline-note">Skills are reusable instruction packs. Type <code>/</code> in the
+                            composer and choose a skill to apply it to one request. Custom skills are saved as local
+                            <code>SKILL.md</code> files under your Kurt configuration folder.</div>
+                        <div id="skillsList"></div>
+                        <div class="mcp-form">
+                            <h4 id="skillFormTitle">Create a skill</h4>
+                            <input id="skillId" type="hidden" value="">
+                            <div class="settings-grid">
+                                <div class="field"><label>Name</label><input id="skillName" placeholder="Code reviewer"
+                                        maxlength="80"></div>
+                                <div class="field"><label>Description</label><input id="skillDescription"
+                                        placeholder="Review a diff for bugs and style" maxlength="200"></div>
+                            </div>
+                            <div class="field"><label>Instructions</label><textarea class="skill-instructions"
+                                    id="skillInstructions"
+                                    placeholder="Write the reusable instructions Kurt should follow…"></textarea></div>
+                            <div class="row"><button id="saveSkill" class="primary" type="button">Save
+                                    skill</button><button id="cancelSkillEdit" type="button" hidden>Cancel</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="filesModal">
+        <div class="modal">
+            <div class="modal-head">
+                <h2>Add files</h2><button class="icon-btn" data-close="filesModal" aria-label="Close" title="Close"><svg
+                        class="ic">
+                        <use href="#i-close" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--muted);margin-top:0">Choose individual files or an entire folder from Finder or
+                    File Explorer. Attachments are copied into this chat and do not change their originals. In the local
+                    file browser below, use Delete to permanently remove one regular file after a separate confirmation.
+                    ZIP files are uploaded as-is and are not unpacked. Only a folder selection is packaged internally
+                    and unpacked. Large pasted text is attached as a .txt file.</p>
+                <div class="file-source">
+                    <h3>From this computer</h3>
+                    <div class="file-actions"><button id="chooseLocalFiles" class="primary">Choose files</button><button
+                            id="chooseLocalFolder">Choose folder</button><input id="localFiles" type="file" multiple
+                            hidden><input id="localFolder" type="file" webkitdirectory directory multiple hidden></div>
+                    <div class="upload-list" id="uploadList" aria-live="polite">No files selected.</div>
+                </div>
+                <div class="file-source">
+                    <h3>From the configured project</h3>
+                    <div class="row"><input id="fileFolder" value="" placeholder="Project folder path"><button
+                            id="refreshFiles">Open</button><button id="selectCurrentFolder">Add this folder</button>
+                    </div>
+                    <div class="file-picker" id="filePicker"></div>
+                </div>
+                <div class="row" style="margin-top:12px"><button class="primary" id="attachFiles">Add to chat
+                        workspace</button></div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="pop route-flyout" id="routeFlyout" hidden aria-label="Choose a model"></div>
+    <div class="pop plus-menu" id="plusMenu" hidden role="menu" aria-label="Add to chat"><button type="button"
+            class="menu-item" role="menuitem" data-act="files"><svg class="ic" aria-hidden="true">
+                <use href="#i-clip" />
+            </svg>Add files or photos</button><button type="button" class="menu-item" role="menuitem"
+            data-act="folder"><svg class="ic" aria-hidden="true">
+                <use href="#i-folder" />
+            </svg><span id="plusFolderLabel">Link a folder</span></button><button type="button" class="menu-item"
+            role="menuitem" data-act="tools"><svg class="ic" aria-hidden="true">
+                <use href="#i-slash" />
+            </svg>Tools and skills<small>/</small></button></div>
+    <div class="chat-context-menu" id="chatContextMenu" role="menu"></div>
+    <div class="dialog-backdrop" id="appDialogBackdrop">
+        <form class="app-dialog" id="appDialogForm">
+            <h2 id="appDialogTitle"></h2>
+            <p class="dialog-message" id="appDialogMessage"></p>
+            <div class="dialog-fields" id="appDialogFields"></div>
+            <div class="dialog-actions"><button type="button" id="appDialogCancel">Cancel</button><button type="submit"
+                    class="primary" id="appDialogConfirm">Save</button></div>
+        </form>
+    </div>
+    <script>
+        __KURT_JS__</script>
+</body>
+
+</html>
