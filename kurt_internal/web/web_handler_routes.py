@@ -129,6 +129,9 @@ class KurtHandlerRoutes:
                 chat = self.app.get_chat(str((parse_qs(parsed.query).get("chat_id") or [""])[0]))
                 if not notebook.is_notebook(chat):
                     raise ValueError("Notebook not found.")
+                with self.app.lock:
+                    if notebook.prune_expired(chat):
+                        self.app.save_chats()
                 self._json({"notes": notebook.notes_of(chat)})
             elif parsed.path == "/api/agent/poll":
                 args = parse_qs(parsed.query)
@@ -156,13 +159,18 @@ class KurtHandlerRoutes:
                         working_root = str(self.app.chat_work_root(chat["id"]).resolve())
                     except Exception:
                         working_root = str(chat.get("linked_folder") or "")
+                    is_nb = notebook.is_notebook(chat)
+                    if is_nb:
+                        with self.app.lock:
+                            if notebook.prune_expired(chat):
+                                self.app.save_chats()
                     self._json({
                         "id": chat["id"], "title": chat.get("title"), "model": chat.get("model"), "route": chat.get("route", ""),
                         "effort": "thinking" if chat.get("effort") == "flash" else chat.get("effort", "thinking"), "linked_folder": chat.get("linked_folder", ""),
                         "working_root": working_root,
                         "pinned": bool(chat.get("pinned", False)), "messages": chat.get("messages", []),
                         "agent_mode": isinstance(chat.get("agent"), dict),
-                        "notebook": notebook.is_notebook(chat),
+                        "notebook": is_nb,
                         "notes": notebook.notes_of(chat),
                     })
             elif parsed.path == "/api/usage":
