@@ -48,6 +48,13 @@ class KurtHandlerChatTurn:
             previous = [item for item in previous if item.get("message_id") != message_id]
         message_number = len(chat.get("messages", [])) if already_saved else len(chat.get("messages", [])) + 1
         self.app.store_chat_input(chat_id, user_text, message_number)
+        is_notebook_chat = notebook.is_notebook(chat)
+        pruned_notes = []
+        if is_notebook_chat:
+            with self.app.lock:
+                pruned_notes = notebook.prune_expired(chat)
+                if pruned_notes:
+                    self.app.save_chats()
         if self.app.chat_workspace(chat_id, create=False).is_dir():
             with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
                 context_job = pool.submit(self.app.context_contents, chat_id)
@@ -59,8 +66,12 @@ class KurtHandlerChatTurn:
             image_parts, image_note = [], "0 uploaded image(s) sent to this model as visual input."
         messages = [
             {"role": "system", "content": self.app.chat_system_prompt(chat_id, effort=effort)},
-            {"role": "system", "content": workspace_context + "\n" + image_note + "\nUploaded files are copied into this chat's private workspace. Separately, READ/LIST may inspect local paths that the current OS account can access; uploads do not alter the originals."},
         ]
+        if is_notebook_chat:
+            if image_parts or (workspace_context and "(No readable text files attached yet.)" not in workspace_context):
+                messages.append({"role": "system", "content": workspace_context + "\n" + image_note})
+        else:
+            messages.append({"role": "system", "content": workspace_context + "\n" + image_note + "\nUploaded files are copied into this chat's private workspace. Separately, READ/LIST may inspect local paths that the current OS account can access; uploads do not alter the originals."})
         skill_id = str(data.get("skill_id") or "").strip()
         if skill_id:
             selected_skill = get_skill(self.app.skills_directory, skill_id)
@@ -233,9 +244,9 @@ class KurtHandlerChatTurn:
         finished = False
         disconnected = False
         temperature = {"thinking": 0.2, "expert": 0.15}[effort]
-        max_tokens = {"thinking": 8192, "expert": 16384}[effort]
-        use_thinking = True
-        reasoning_effort = {"thinking": "medium", "expert": "high"}[effort]
+        max_tokens = 4096 if is_notebook_chat else {"thinking": 8192, "expert": 16384}[effort]
+        use_thinking = False if is_notebook_chat else True
+        reasoning_effort = "low" if is_notebook_chat else {"thinking": "medium", "expert": "high"}[effort]
         generation_seconds = 0.0
         thinking_seconds = 0.0
         generation_calls = 0
