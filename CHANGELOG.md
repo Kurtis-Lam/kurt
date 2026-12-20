@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.6] - 2026-12-20
+
+### Fixed
+- Notebook chats now automatically remove notes whose latest explicit date has passed (when opening a notebook, refreshing notes, or sending a message). Undated notes and multi-date notes whose final date is still upcoming are kept.
+- Notebook prompts now state clearly that note IDs are permanent and never shift after deletions, preventing the model from emitting duplicate `DELETE` IDs or hallucinating `- 📓` confirmation lines.
+- Notebook chats no longer send the full coding-assistant system prompt or run at `expert` / `high` reasoning effort, fixing multi-minute thinking loops on simple checklist requests.
+
 ## [0.8.5] - 2026-12-17
 
 ### Removed
