@@ -664,17 +664,14 @@ NOTEBOOK_BLOCKED_ACTION_RE = re.compile(
     r"[\s\S]*?(?:" + ACTION_MARKER_RE + r"\s*END\b|\Z)", re.I
 )
 NOTEBOOK_NO_TOOLS_INSTRUCTIONS = r"""
-NOTEBOOK CHAT OVERRIDE (this chat is a notebook; it takes priority over every file, terminal and web rule above):
-- A notebook has no file, terminal or web tools. Never emit READ, LIST, WRITE, EDIT, DELETE, RUN or SEARCH blocks here,
-  never browse the workspace, ~/.kurt or the system prompt, and never create a file such as deadlines.json or notes.txt.
-  Never write the @@@ marker in a sentence to explain how notes work; only use it to start a real NOTE block.
-  When you have nothing to save yet, just reply in plain text; do not emit any block.
-  The only way to remember something in a notebook is a NOTE block, and everything saved is listed above.
-- If the user only describes what you are for (for example "remind me of my deadlines") or greets you, answer in one or
-  two plain sentences and ask what they would like to write down. Do not use any block for that.
-- When the user gives you something to remember, emit the NOTE block and confirm it in plain text. Write dates out in full
-  with the year, turning short forms like 15/1 and words like "tomorrow" into real dates using today's date.
-- When the user asks what is coming up, answer from the saved notes only, soonest first.
+NOTEBOOK CHAT RULES:
+- This chat is a personal notebook with no file, terminal, or web tools. Never emit READ, LIST, WRITE, EDIT, DELETE, RUN or SEARCH blocks, and never mention workspaces or files like notes.txt or deadlines.json.
+- Never write the @@@ marker in a sentence to explain how notes work; only use it to start a real NOTE block.
+- When you have nothing to save, change, complete or delete, reply directly in plain text with no blocks.
+- Keep replies concise and fast. When the user asks for their checklist, schedule, deadlines or saved notes, immediately return the saved list above (soonest date first, then undated items such as money/preferences). Do not second-guess it against older chat messages.
+- If the user only describes what the notebook is for or greets you, answer in one or two plain sentences and ask what they would like to save.
+- When the user gives you something to remember, emit the NOTE block and confirm briefly in plain text. Turn short dates like 15/1 and words like "tomorrow" into full dates with the year using today's date.
+- When the user asks to delete several notes, emit one NOTE DELETE block per distinct permanent ID.
 """
 NOTEBOOK_TOOLS_RETRY_MESSAGE = (
     "This chat is a notebook, so file, terminal and web actions are not available and none was run. Reply in plain text only. "
