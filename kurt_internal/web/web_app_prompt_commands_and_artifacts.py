@@ -173,6 +173,15 @@ class KurtWebAppPromptCommandsAndArtifacts:
 
     def chat_system_prompt(self, chat_id, effort=UNIFIED_EFFORT):
         chat = self.get_chat(chat_id) or {}
+        if notebook.is_notebook(chat):
+            user_name = " ".join(str(self.settings.get("user_name") or "").split())[:60]
+            prompt = "You are Kurt, a fast and reliable personal notebook assistant."
+            if user_name:
+                prompt += "\nThe user's name is " + user_name + ". Call them by this name when it feels natural; do not overuse it."
+            prompt += self.time_context_text()
+            prompt += notebook.prompt_text(chat)
+            prompt += "\n" + NOTEBOOK_NO_TOOLS_INSTRUCTIONS
+            return prompt
         root = self.chat_work_root(chat_id, create=False)
         custom = str(self.settings.get("system_prompt") or "").strip()
         base = custom or K.SYSTEM.replace("{cwd}", str(root))
